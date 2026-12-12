@@ -67,7 +67,7 @@ const portfolioListBase: PortfolioItem[] = [
 	{
 		url: 'https://creativink.app/',
 		key: 'creativink',
-		labels: [Label.CLIENT],
+		labels: [Label.PARTNER],
 		endDate: 'now',
 		startDate: new Date(2026, 7, 4),
 		priority: 0,
