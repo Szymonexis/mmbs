@@ -287,6 +287,16 @@ export const enUS = {
 					'The platform owner oversees everything in the admin panel: managing users, listings, and pickups, handling abuse reports, and exporting data. The mobile app is built with Expo and React Native, the API with NestJS and a PostgreSQL database, and the panel with React and Tailwind CSS - all parts share a common design system and API clients generated from an OpenAPI specification. The project is under active development and being prepared for launch.'
 				]
 			},
+			creativink: {
+				title: 'CreativInk',
+				shortDescription:
+					'A web app that turns recordings of tabletop RPG sessions into comics - from the transcript and speaker attribution, through scenes and a script, to drawn and lettered pages ready to share.',
+				description: [
+					'CreativInk is a free community project for players and game masters who have always wanted to see their campaign as a comic. We are developing it together with its founder. A gaming group uploads a session recording (one track per player or a single recording of the whole table), an existing transcript, or a written account, and the app guides them all the way to a finished comic issue. Its guiding principle: the app handles the tedious work, while the creative vision stays in the hands of the players.',
+					'The recording is transcribed and split by speaker, and the group confirms who said what. From the transcript the app proposes world bible entries - characters, locations, items, and lore, along with changes in appearance from session to session - and reference images keep the heroes consistent from issue to issue. The group then splits the session into scenes, writes the script, and plans the panels, with optional AI suggestions that never overwrite their work. The app lays out the pages, draws the panels in the chosen art style, and adds balloons and captions that can be moved freely. The finished issue can be read in the browser, downloaded as a PDF or CBZ, or shared with a public link.',
+					'The application is built on SvelteKit and Svelte 5 with Tailwind CSS, uses PostgreSQL with Drizzle ORM and better-auth, and runs on Vercel, where long-running tasks such as transcription and image generation run as background jobs. Each campaign uses its own OpenRouter key and its own file storage, so the platform charges users nothing - every paid step shows an estimated cost first, and spending limits stop runs that would exceed the budget. The interface is available in English and Polish. The first issue has already been published, and the community meets on Discord, where groups share their pages and ask for accounts. Development is ongoing.'
+				]
+			},
 			rkwk: {
 				title: 'Internal ERP System for RK Wasserkraft GmbH',
 				shortDescription:

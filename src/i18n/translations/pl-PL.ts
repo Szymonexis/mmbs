@@ -286,6 +286,16 @@ export const plPL = {
 					'Właściciel platformy nadzoruje całość w panelu administratora: zarządza użytkownikami, ogłoszeniami i odbiorami, rozpatruje zgłoszenia nadużyć oraz eksportuje dane. Aplikacja mobilna powstała w Expo i React Native, API w NestJS z bazą PostgreSQL, a panel w React z Tailwind CSS - wszystkie części korzystają ze wspólnego systemu projektowego i klientów API generowanych ze specyfikacji OpenAPI. Projekt jest w trakcie aktywnego rozwoju i przygotowań do premiery.'
 				]
 			},
+			creativink: {
+				title: 'CreativInk',
+				shortDescription:
+					'Aplikacja webowa, która zamienia nagrania sesji RPG w komiksy - od transkrypcji i przypisania wypowiedzi, przez sceny i scenariusz, po narysowane plansze z dymkami, gotowe do udostępnienia.',
+				description: [
+					'CreativInk to bezpłatny projekt społecznościowy dla graczy i mistrzów gry, którzy zawsze chcieli zobaczyć swoją kampanię w komiksie. Rozwijamy go wspólnie z założycielem projektu. Drużyna wgrywa nagranie sesji (osobne ścieżki dla każdego gracza albo jedno nagranie całego stołu), transkrypcję lub spisaną relację, a aplikacja prowadzi ją aż do gotowego zeszytu komiksu. Naczelna zasada projektu brzmi: żmudną pracę wykonuje aplikacja, a wizja twórcza pozostaje w rękach graczy.',
+					'Nagranie jest transkrybowane z podziałem na mówców, a drużyna potwierdza, kto co powiedział. Na podstawie transkrypcji aplikacja proponuje wpisy do Biblii Świata - postacie, miejsca, przedmioty i wiedzę o kampanii wraz ze zmianami wyglądu z sesji na sesję - a obrazy referencyjne pozwalają zachować spójny wygląd bohaterów w kolejnych zeszytach. Następnie drużyna dzieli sesję na sceny, pisze scenariusz i planuje kadry, korzystając z opcjonalnych podpowiedzi AI, które nigdy nie nadpisują jej pracy. Aplikacja składa plansze, rysuje kadry w wybranym stylu graficznym i dodaje dymki oraz podpisy, które można dowolnie przesuwać. Ukończony zeszyt można przeczytać w przeglądarce, pobrać jako PDF lub CBZ albo udostępnić publicznym linkiem.',
+					'Aplikacja powstała w SvelteKit i Svelte 5 z Tailwind CSS, korzysta z bazy PostgreSQL (przez Drizzle ORM) i biblioteki better-auth oraz działa na platformie Vercel, gdzie długotrwałe operacje, takie jak transkrypcja i generowanie obrazów, wykonywane są jako zadania w tle. Do każdej kampanii podłącza się własny klucz OpenRouter i własne miejsce na pliki, dzięki czemu platforma nie pobiera od użytkowników żadnych opłat - przed każdym płatnym krokiem widać szacunkowy koszt, a limity wydatków blokują uruchomienia, które przekroczyłyby budżet. Interfejs jest dostępny po angielsku i po polsku. Pierwszy zeszyt został już opublikowany, a społeczność spotyka się na Discordzie, gdzie drużyny dzielą się planszami i proszą o założenie konta. Prace nad aplikacją trwają.'
+				]
+			},
 			rkwk: {
 				title: 'Wewnętrzny system ERP dla RK Wasserkraft GmbH',
 				shortDescription:
