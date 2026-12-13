@@ -1,0 +1,43 @@
+<!-- @dsCard group="Typography" height=160 -->
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<title>Eyebrow - preview</title>
+		<link rel="stylesheet" href="../bundle.css" />
+		<style>
+			/* Preview layout only; the component is bundle.css. */
+			body {
+				display: grid;
+				gap: 8px;
+				padding: 24px 24px 7px;
+			}
+
+			.ds-caption {
+				margin-bottom: 9px;
+				color: var(--color-muted);
+				font-size: 11px;
+				font-weight: 600;
+				line-height: 1.25;
+				text-transform: uppercase;
+			}
+
+			/* The home hero's variant (src/routes/+page.svelte:207-212). */
+			.eyebrow.hero-kicker {
+				margin-bottom: 18px;
+				font-size: 13px;
+				letter-spacing: 1.2px;
+			}
+		</style>
+	</head>
+	<body>
+		<div>
+			<p class="ds-caption">Page kicker: services, portfolio, FAQ, 404</p>
+			<p class="eyebrow">Co możemy dla Ciebie zrobić</p>
+		</div>
+		<div>
+			<p class="ds-caption">Home hero: 13px, 1.2px tracking, 18px below</p>
+			<p class="eyebrow hero-kicker">projektujemy · kodujemy · wdrażamy</p>
+		</div>
+	</body>
+</html>

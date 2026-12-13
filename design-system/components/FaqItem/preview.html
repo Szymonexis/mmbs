@@ -1,0 +1,147 @@
+<!-- @dsCard group="Disclosure" height=390 -->
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<title>FaqItem - preview</title>
+		<link rel="stylesheet" href="../bundle.css" />
+		<style>
+			/* Preview layout only; the component is bundle.css. 793px is the accordion's column at 1280px. */
+			body {
+				padding: 24px 30px 30px 24px;
+			}
+
+			.faq-accordion {
+				max-width: 793px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="faq-accordion">
+			<div class="faq-item open">
+				<h3>
+					<button
+						type="button"
+						id="faq-question-0"
+						class="faq-item-question"
+						aria-expanded="true"
+						aria-controls="faq-answer-0"
+					>
+						<span class="faq-item-number" aria-hidden="true">01</span>
+						<strong>Ile kosztuje stworzenie strony lub aplikacji?</strong>
+						<span class="faq-item-toggle" aria-hidden="true">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="M5 12h14" />
+							</svg>
+						</span>
+					</button>
+				</h3>
+				<div
+					id="faq-answer-0"
+					class="faq-item-answer"
+					role="region"
+					aria-labelledby="faq-question-0"
+				>
+					<p>
+						Koszt zależy od zakresu projektu - jego funkcji, złożoności i potrzeb graficznych. Po
+						krótkiej rozmowie przygotujemy <b>darmową, indywidualną wycenę.</b>
+					</p>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<h3>
+					<button
+						type="button"
+						id="faq-question-1"
+						class="faq-item-question"
+						aria-expanded="false"
+						aria-controls="faq-answer-1"
+					>
+						<span class="faq-item-number" aria-hidden="true">02</span>
+						<strong>Ile trwa realizacja projektu?</strong>
+						<span class="faq-item-toggle" aria-hidden="true">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="m6 9 6 6 6-6" />
+							</svg>
+						</span>
+					</button>
+				</h3>
+				<div
+					id="faq-answer-1"
+					class="faq-item-answer"
+					role="region"
+					aria-labelledby="faq-question-1"
+					inert
+				>
+					<p>
+						Prosty projekt zajmuje około <b>2-3 tygodni</b>; bardziej złożone wdrożenia od
+						<b>4 tygodni wzwyż</b>. Dokładny termin ustalamy <b>indywidualnie.</b>
+					</p>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<h3>
+					<button
+						type="button"
+						id="faq-question-2"
+						class="faq-item-question"
+						aria-expanded="false"
+						aria-controls="faq-answer-2"
+					>
+						<span class="faq-item-number" aria-hidden="true">03</span>
+						<strong>Czy po realizacji mogę samodzielnie edytować treści na stronie?</strong>
+						<span class="faq-item-toggle" aria-hidden="true">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path d="m6 9 6 6 6-6" />
+							</svg>
+						</span>
+					</button>
+				</h3>
+				<div
+					id="faq-answer-2"
+					class="faq-item-answer"
+					role="region"
+					aria-labelledby="faq-question-2"
+					inert
+				>
+					<p>
+						<b>Tak!</b> Tworzymy strony w systemach umożliwiających łatwą edycję bez znajomości
+						kodowania. Zapewniamy również krótkie szkolenie lub instrukcję.
+					</p>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

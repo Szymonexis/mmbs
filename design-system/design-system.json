@@ -1,0 +1,174 @@
+{
+	"v": 3,
+	"layout": "files",
+	"createdOnFiles": {
+		"v": 1,
+		"at": "2026-12-13T19:58:31Z"
+	},
+	"title": "MMBS Studio",
+	"namespace": "MMBS",
+	"libraries": [],
+	"sections": {},
+	"groups": ["Logos", "Motifs", "Icons"],
+	"assetGroups": {
+		"Logos": {
+			"name": "Logos",
+			"tile": "l",
+			"order": [
+				"mmbs-studio-wordmark-blue.svg",
+				"mmbs-studio-wordmark-white.svg",
+				"favicon.svg",
+				"mmbs-logo.png",
+				"mmbs-logo.webp"
+			],
+			"files": {
+				"mmbs-studio-wordmark-blue.svg": {
+					"name": "mmbs-studio-wordmark-blue.svg",
+					"blob": "2a99acb3d09bdfb049c582ab16f4a02b",
+					"size": 10678,
+					"type": "image/svg+xml"
+				},
+				"mmbs-studio-wordmark-white.svg": {
+					"name": "mmbs-studio-wordmark-white.svg",
+					"blob": "9e9b2020b9bb01446d66a370d9d2b915",
+					"size": 10678,
+					"type": "image/svg+xml"
+				},
+				"favicon.svg": {
+					"name": "favicon.svg",
+					"blob": "eaa77106c59d558024adc202413422b4",
+					"size": 10757,
+					"type": "image/svg+xml"
+				},
+				"mmbs-logo.png": {
+					"name": "mmbs-logo.png",
+					"blob": "63168645fbce81ecb301bea6419b21a4",
+					"size": 49683,
+					"type": "image/png"
+				},
+				"mmbs-logo.webp": {
+					"name": "mmbs-logo.webp",
+					"blob": "f24f4a7e75f211f1e6871db08e2950ea",
+					"size": 306896,
+					"type": "image/webp"
+				}
+			}
+		},
+		"Motifs": {
+			"name": "Motifs",
+			"tile": "m",
+			"order": [
+				"scribble-underline.svg",
+				"scribble-underline-single.svg",
+				"arc-underline.svg",
+				"scribble-hero.svg",
+				"dot-grid-hero.svg",
+				"dot-grid-services.svg",
+				"dot-grid-og.svg",
+				"doodle-dot-patch.svg",
+				"doodle-wave.svg",
+				"doodle-loop.svg",
+				"doodle-code-xml.svg",
+				"doodle-brackets.svg",
+				"doodle-x.svg"
+			],
+			"files": {
+				"scribble-underline.svg": {
+					"name": "scribble-underline.svg",
+					"blob": "332efdd838c7885a73201dba036b3da2",
+					"size": 417,
+					"type": "image/svg+xml"
+				},
+				"scribble-underline-single.svg": {
+					"name": "scribble-underline-single.svg",
+					"blob": "00bf1cab40a2b7a9f8e81d1169c2230b",
+					"size": 241,
+					"type": "image/svg+xml"
+				},
+				"arc-underline.svg": {
+					"name": "arc-underline.svg",
+					"blob": "defdfd7f9dd6f5a801d387008958964a",
+					"size": 190,
+					"type": "image/svg+xml"
+				},
+				"scribble-hero.svg": {
+					"name": "scribble-hero.svg",
+					"blob": "f48049394b12b8e0e87ae05f133f0c1f",
+					"size": 218,
+					"type": "image/svg+xml"
+				},
+				"dot-grid-hero.svg": {
+					"name": "dot-grid-hero.svg",
+					"blob": "b9d3695542f36dc855616b875c44532f",
+					"size": 593,
+					"type": "image/svg+xml"
+				},
+				"dot-grid-services.svg": {
+					"name": "dot-grid-services.svg",
+					"blob": "4fa2d13f093f4b9ef03f75a25982d432",
+					"size": 319,
+					"type": "image/svg+xml"
+				},
+				"dot-grid-og.svg": {
+					"name": "dot-grid-og.svg",
+					"blob": "727e7fc246ed66603e7b92bd38ea1e0e",
+					"size": 322,
+					"type": "image/svg+xml"
+				},
+				"doodle-dot-patch.svg": {
+					"name": "doodle-dot-patch.svg",
+					"blob": "443b1f72b0e34055ff12976b5d61d16b",
+					"size": 296,
+					"type": "image/svg+xml"
+				},
+				"doodle-wave.svg": {
+					"name": "doodle-wave.svg",
+					"blob": "8ac6a09cc2481fd09b5368f0e8be0417",
+					"size": 218,
+					"type": "image/svg+xml"
+				},
+				"doodle-loop.svg": {
+					"name": "doodle-loop.svg",
+					"blob": "1a3d460d6441af36125ebf6fe554b1ec",
+					"size": 263,
+					"type": "image/svg+xml"
+				},
+				"doodle-code-xml.svg": {
+					"name": "doodle-code-xml.svg",
+					"blob": "adf3ba0bb89718a797823e0228d3a7f7",
+					"size": 274,
+					"type": "image/svg+xml"
+				},
+				"doodle-brackets.svg": {
+					"name": "doodle-brackets.svg",
+					"blob": "6d46597d8f2238117f4fb9db7cc42e2d",
+					"size": 298,
+					"type": "image/svg+xml"
+				},
+				"doodle-x.svg": {
+					"name": "doodle-x.svg",
+					"blob": "d66e17e2462de3c315e8e78bd002a5ef",
+					"size": 238,
+					"type": "image/svg+xml"
+				}
+			}
+		},
+		"Icons": {
+			"name": "Icons",
+			"tile": "s",
+			"order": [],
+			"files": {}
+		}
+	},
+	"blobs": {},
+	"docs": {
+		"readme": "project/README.md",
+		"sections": []
+	},
+	"lastChange": {
+		"by": "Claude",
+		"at": "2026-12-13T20:18:23Z",
+		"via": "Claude Code · Szymonexis/mmbs (feat/new-design)",
+		"note": "Open Graph spec and project-image docs updated after the share cards and the project poster were aligned with it."
+	}
+}

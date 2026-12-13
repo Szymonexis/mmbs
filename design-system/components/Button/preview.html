@@ -1,0 +1,166 @@
+<!-- @dsCard group="Actions" height=220 -->
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<title>Button - preview</title>
+		<link rel="stylesheet" href="../bundle.css" />
+		<style>
+			/* Preview layout and the hover states drawn statically; the component is bundle.css. */
+			body {
+				padding: 24px;
+			}
+
+			.ds-rows {
+				display: grid;
+				gap: 26px;
+			}
+
+			.ds-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: end;
+				gap: 22px 34px;
+			}
+
+			.ds-state {
+				display: grid;
+				justify-items: start;
+				gap: 9px;
+			}
+
+			.ds-caption {
+				color: var(--color-muted);
+				font-size: 11px;
+				font-weight: 600;
+				line-height: 1.25;
+				text-transform: uppercase;
+			}
+
+			.button-outline.is-hover {
+				transform: translate(3px, 3px);
+				box-shadow: var(--shadow-button-hover);
+			}
+
+			.button-primary.is-hover {
+				background: var(--color-mmbs-red);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="ds-rows">
+			<div class="ds-row">
+				<div class="ds-state">
+					<span class="ds-caption">Outline</span>
+					<a class="button-outline" href="#realizacje">
+						Zobacz case studies
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M12 5v14" />
+							<path d="m19 12-7 7-7-7" />
+						</svg>
+					</a>
+				</div>
+				<div class="ds-state">
+					<span class="ds-caption">Outline, hover: sinks into its shadow</span>
+					<a class="button-outline is-hover" href="#realizacje">
+						Zobacz case studies
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M12 5v14" />
+							<path d="m19 12-7 7-7-7" />
+						</svg>
+					</a>
+				</div>
+			</div>
+
+			<div class="ds-row">
+				<div class="ds-state">
+					<span class="ds-caption">Primary</span>
+					<a class="button-primary" href="#kontakt">
+						Porozmawiajmy
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M15 3h6v6" />
+							<path d="M10 14 21 3" />
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+						</svg>
+					</a>
+				</div>
+				<div class="ds-state">
+					<span class="ds-caption">Primary, hover: turns red</span>
+					<a class="button-primary is-hover" href="#kontakt">
+						Porozmawiajmy
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M15 3h6v6" />
+							<path d="M10 14 21 3" />
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+						</svg>
+					</a>
+				</div>
+				<div class="ds-state">
+					<span class="ds-caption">Primary, leading icon (404 page)</span>
+					<a class="button-primary" href="#start">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="m12 19-7-7 7-7" />
+							<path d="M19 12H5" />
+						</svg>
+						Wróć na stronę główną
+					</a>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

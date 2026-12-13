@@ -62,7 +62,10 @@ form - no database, no auth.
 
 The design (Figma "MMBs odświeżenie", linked in the README) is a paper background
 (`#fcfdf7`), blue `#1123af` and red `#c7263b`, Unbounded for headings and Rethink Sans for
-text, hand-drawn red scribble underlines and offset box shadows.
+text, hand-drawn red scribble underlines and offset box shadows. `design-system/` holds the
+design system extracted from it (tokens, brand book, component previews, motifs and logos,
+and `open-graph.md`, the spec for the share cards and the project images); keep it in step
+with the code.
 
 - `src/app.css` holds the tokens (`@theme`: `mmbs-blue`, `mmbs-red`, `paper`, `card` (the
   slightly different card surface), `ink`, `muted`, `font-unbounded`, `font-rethink`;
