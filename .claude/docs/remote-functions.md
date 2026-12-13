@@ -44,7 +44,7 @@ kit: { experimental: { remoteFunctions: true } }
 - **Commands cannot run during render** - call them from event handlers only, wrap in
   try/catch (see `ContactForm.svelte`).
 - **Queries are cached per argument** for the lifetime of the page - awaiting
-  `getOgImage(url)` twice (e.g. for `src` and `alt`) issues one request. `.refresh()` /
+  the same `getOgImage(url)` in several components issues one request. `.refresh()` /
   `.withOverride()` are available for invalidation/optimistic updates.
 - `await` in markup must be inside a `<svelte:boundary>`; during **SSR** a boundary with a
   `pending` snippet renders the snippet and skips its content (so the portfolio page
@@ -53,8 +53,9 @@ kit: { experimental: { remoteFunctions: true } }
   the nearest (nonexistent) boundary.
 - With `experimental.async` on, an `afterNavigate` callback registered in a page does
   **not** run for the initial page load (kit 2.36 fires the `enter` callbacks before the
-  page's `onMount` has registered them). Use `onMount` for work that must also happen on
-  a hard load - see the deep-link handling in `src/routes/portfolio/+page.svelte`.
+  page's `onMount` has registered them). Use `onMount`, or an `$effect` (the portfolio
+  deep-link handling in `src/routes/portfolio/+page.svelte` reads `page.url.hash` in one),
+  for work that must also happen on a hard load.
 - At runtime remote functions become generated `/_app/remote/<hash>/<name>` endpoints -
   nothing to configure on Vercel.
 - `npm run check` (svelte-check) validates all of this; run it after touching remote
