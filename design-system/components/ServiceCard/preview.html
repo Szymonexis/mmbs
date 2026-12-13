@@ -1,0 +1,202 @@
+<!-- @dsCard group="Cards" height=460 -->
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<title>ServiceCard - preview</title>
+		<link rel="stylesheet" href="../bundle.css" />
+		<style>
+			/* Preview layout and the illustration placeholder; the component is bundle.css. */
+			body {
+				padding-top: 24px;
+			}
+
+			.ph-tint {
+				fill: var(--color-blue-08);
+			}
+
+			.ph-window {
+				fill: var(--color-paper);
+				stroke: var(--color-blue-35);
+				stroke-width: 2;
+				vector-effect: non-scaling-stroke;
+			}
+
+			.ph-line {
+				fill: none;
+				stroke: var(--color-blue-35);
+				stroke-width: 2;
+				stroke-linecap: round;
+				vector-effect: non-scaling-stroke;
+			}
+
+			.ph-dot {
+				fill: var(--color-blue-35);
+			}
+
+			.ph-dot-red {
+				fill: var(--color-red-65);
+			}
+		</style>
+	</head>
+	<body>
+		<section class="services-grid section">
+			<article class="service-card">
+				<div class="service-front">
+					<span class="service-number" aria-hidden="true">01</span>
+					<svg viewBox="0 0 300 220" aria-hidden="true">
+						<rect class="ph-tint" width="300" height="220" rx="12" />
+						<g transform="translate(70 50)">
+							<rect class="ph-window" width="160" height="120" rx="7" />
+							<path class="ph-line" d="M0 27H160" />
+							<circle class="ph-dot ph-dot-red" cx="16" cy="13.5" r="3" />
+							<circle class="ph-dot" cx="27" cy="13.5" r="3" />
+							<circle class="ph-dot" cx="38" cy="13.5" r="3" />
+							<path class="ph-line" d="M20 52H110M20 72H136M20 92H86" />
+						</g>
+					</svg>
+					<h2>Strony internetowe</h2>
+					<span class="service-hint" aria-hidden="true">
+						dotknij, żeby poznać szczegóły
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M15 3h6v6" />
+							<path d="M10 14 21 3" />
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+						</svg>
+					</span>
+				</div>
+				<div class="service-back">
+					<span class="service-number" aria-hidden="true">01</span>
+					<span class="service-back-number" aria-hidden="true">01</span>
+					<p class="service-back-title" aria-hidden="true">Strony internetowe</p>
+					<p class="service-description">
+						Tworzymy nowoczesne, responsywne strony internetowe dopasowane do Twoich potrzeb -
+						estetyczne, intuicyjne i funkcjonalne, by klienci chętnie wracali.
+					</p>
+					<span class="service-signature" aria-hidden="true">MMBS / OFERTA</span>
+				</div>
+				<button
+					type="button"
+					class="service-toggle"
+					aria-pressed="false"
+					aria-label="Strony internetowe - pokaż szczegóły"
+				></button>
+			</article>
+
+			<article class="service-card active">
+				<div class="service-front">
+					<span class="service-number" aria-hidden="true">02</span>
+					<svg viewBox="0 0 300 220" aria-hidden="true">
+						<rect class="ph-tint" width="300" height="220" rx="12" />
+						<g transform="translate(70 50)">
+							<rect class="ph-window" width="160" height="120" rx="7" />
+							<path class="ph-line" d="M0 27H160" />
+							<circle class="ph-dot ph-dot-red" cx="16" cy="13.5" r="3" />
+							<circle class="ph-dot" cx="27" cy="13.5" r="3" />
+							<circle class="ph-dot" cx="38" cy="13.5" r="3" />
+							<path class="ph-line" d="M20 52H110M20 72H136M20 92H86" />
+						</g>
+					</svg>
+					<h2>Sklepy internetowe</h2>
+					<span class="service-hint" aria-hidden="true">
+						dotknij, żeby poznać szczegóły
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M15 3h6v6" />
+							<path d="M10 14 21 3" />
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+						</svg>
+					</span>
+				</div>
+				<div class="service-back">
+					<span class="service-number" aria-hidden="true">02</span>
+					<span class="service-back-number" aria-hidden="true">02</span>
+					<p class="service-back-title" aria-hidden="true">Sklepy internetowe</p>
+					<p class="service-description">
+						Projektujemy wygodne, funkcjonalne sklepy online wspierające sprzedaż i rozwój biznesu.
+						Intuicyjny interfejs, bezpieczeństwo i responsywność to standard.
+					</p>
+					<span class="service-signature" aria-hidden="true">MMBS / OFERTA</span>
+				</div>
+				<button
+					type="button"
+					class="service-toggle"
+					aria-pressed="true"
+					aria-label="Sklepy internetowe - pokaż szczegóły"
+				></button>
+			</article>
+
+			<article class="service-card">
+				<div class="service-front">
+					<span class="service-number" aria-hidden="true">03</span>
+					<svg viewBox="0 0 300 220" aria-hidden="true">
+						<rect class="ph-tint" width="300" height="220" rx="12" />
+						<g transform="translate(70 50)">
+							<rect class="ph-window" width="160" height="120" rx="7" />
+							<path class="ph-line" d="M0 27H160" />
+							<circle class="ph-dot ph-dot-red" cx="16" cy="13.5" r="3" />
+							<circle class="ph-dot" cx="27" cy="13.5" r="3" />
+							<circle class="ph-dot" cx="38" cy="13.5" r="3" />
+							<path class="ph-line" d="M20 52H110M20 72H136M20 92H86" />
+						</g>
+					</svg>
+					<h2>SEO / SEM</h2>
+					<span class="service-hint" aria-hidden="true">
+						dotknij, żeby poznać szczegóły
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M15 3h6v6" />
+							<path d="M10 14 21 3" />
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+						</svg>
+					</span>
+				</div>
+				<div class="service-back">
+					<span class="service-number" aria-hidden="true">03</span>
+					<span class="service-back-number" aria-hidden="true">03</span>
+					<p class="service-back-title" aria-hidden="true">SEO / SEM</p>
+					<p class="service-description">
+						Zadbamy o widoczność Twojej marki w internecie. Dzięki skutecznemu SEO i kampaniom SEM
+						przyciągniesz więcej klientów i zwiększysz sprzedaż - dokładnie tam, gdzie szukają
+						Twojej oferty.
+					</p>
+					<span class="service-signature" aria-hidden="true">MMBS / OFERTA</span>
+				</div>
+				<button
+					type="button"
+					class="service-toggle"
+					aria-pressed="false"
+					aria-label="SEO / SEM - pokaż szczegóły"
+				></button>
+			</article>
+		</section>
+	</body>
+</html>

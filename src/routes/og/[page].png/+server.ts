@@ -17,7 +17,7 @@ export const GET: RequestHandler = async ({ params }) => {
 		error(404);
 	}
 
-	const png = await renderOgImage(enUS.header[page.key], enUS.meta[page.key].description);
+	const png = await renderOgImage(enUS.meta[page.key].og);
 
 	return new Response(png, { headers: { 'Content-Type': 'image/png' } });
 };

@@ -8,7 +8,8 @@ form - no database, no auth.
 - **SvelteKit 2** + **Svelte 5** (runes mode syntax throughout: `$state`, `$derived`, `$props`)
 - **Experimental features enabled**: remote functions and `await` in templates - see
   [remote-functions.md](./remote-functions.md)
-- **Tailwind CSS 4** (via `@tailwindcss/vite`), some SCSS via `sass-embedded`
+- **Tailwind CSS 4** (via `@tailwindcss/vite`) plus scoped component `<style>` blocks - see
+  Styling below; icons from **`@lucide/svelte`**
 - **TypeScript**, ESLint + Prettier (tabs, single quotes)
 - Hosted on **Vercel** - see [deployment.md](./deployment.md)
 
@@ -28,9 +29,12 @@ form - no database, no auth.
   not linked anywhere yet); `/portfolio/refresh-og-images` is the cron-only endpoint that
   refreshes the OG image cache
 - `src/lib/` - components, re-exported from `src/lib/index.ts` (`Header`, `Footer`,
-  `ContactForm`, `TechnologiesCarousel`, `FAQ`)
-- `src/shared/` - cross-cutting helpers; `src/shared/server/` holds server-only code
-  (reCAPTCHA assessment, DTO validation)
+  `ContactForm`, `BackgroundDoodles`, `FAQ`, `CtaPanel`, `PageMeta`, `NotFound`;
+  `TechnologiesCarousel` is used only by `Footer`)
+- `src/shared/` - cross-cutting helpers (`format.ts` `padNumber`, `rotating-index.svelte.ts`
+  `RotatingIndex` for the rotating hero words, which stay on the first word under
+  `prefers-reduced-motion`, `contact.ts` `CONTACT_EMAIL`, `seo.ts`);
+  `src/shared/server/` holds server-only code (reCAPTCHA assessment, DTO validation)
 - `src/i18n/` - custom store-based i18n
 - Aliases (svelte.config.js): `$shared`, `$i18n`, `$services` (currently unused - the
   `src/services` dir does not exist)
@@ -46,13 +50,43 @@ form - no database, no auth.
 - Nearly every route/component folder has a `model.ts` with its types, constants and pure
   data-shaping logic; the `.svelte` file consumes it.
 - UI text is never hardcoded - components read the active locale's dictionary from the `$t`
-  store exported by `$i18n`, e.g. `$t.header.home` or, for dynamic text,
-  `$t.portfolio.pagination.page({ current, total })` (such fields are functions taking one
-  options object). Translations are typed `as const` objects; English defines the shape and
+  store exported by `$i18n`, e.g. `$t.header.nav.home` or, for dynamic text,
+  `$t.portfolio.dates.range({ from, to })` (such fields are functions taking one options
+  object). Translations are typed `as const` objects; English defines the shape and
   every other locale is `... as const satisfies TranslationDictionary`, so missing keys,
   wrong list lengths or mismatched signatures are compile errors. See
   [i18n.md](./i18n.md).
 - Locale is a Svelte store (`currentLocale`), persisted via `src/shared/browser/local-storage.ts`.
+
+## Styling
+
+The design (Figma "MMBs odświeżenie", linked in the README) is a paper background
+(`#fcfdf7`), blue `#1123af` and red `#c7263b`, Unbounded for headings and Rethink Sans for
+text, hand-drawn red scribble underlines and offset box shadows. `design-system/` holds the
+design system extracted from it (tokens, brand book, component previews, motifs and logos,
+and `open-graph.md`, the spec for the share cards and the project images); keep it in step
+with the code.
+
+- `src/app.css` holds the tokens (`@theme`: `mmbs-blue`, `mmbs-red`, `paper`, `card` (the
+  slightly different card surface), `ink`, `muted`, `font-unbounded`, `font-rethink`;
+  `--header-height` 96 px / 84 px at <= 900 px; the `--scribble-underline` data URI), the
+  shared component classes (`.section` page-width container, `.eyebrow` kicker,
+  `.display-title` page h1 with a red `em`, `.section-title` scribbled h2,
+  `.button-outline`, `.button-primary`), the keyframes used by more than one component
+  (`heroReveal`, `wordSwap`, `orbitSpin`, `blobBreathe`, `floatChart`, `cursorMove`,
+  `badgeRock`) and the global `prefers-reduced-motion` switch that turns every animation
+  and transition off. The "write to us" panel that closes the portfolio and FAQ pages is
+  the `CtaPanel` component.
+- Section-specific styles live in each component's scoped `<style>` (breakpoints 900 px and
+  600 px, as in the design). Avoid scoped class names that are also Tailwind utilities
+  (`ring`, `hidden`, `shadow`, ...): Tailwind still matches them.
+- The root layout renders `BackgroundDoodles` (fixed, decorative), the sticky `Header`,
+  `<main id="main-content">`, then the `Footer`, whose `<footer>` landmark also holds the
+  technologies strip (a marquee; a static wrapped grid under `prefers-reduced-motion`). Pages render
+  only their sections, each using `.section` for its width; `<main>` deliberately has no
+  `z-index`, so the easter-egg fade (`GameEntrance`, fixed) can cover the header. The
+  wrapper uses `overflow-x: clip` (not `hidden`) so the sticky header keeps working.
+- Fonts come from Google Fonts (`app.html`, Rethink Sans 400-700, Unbounded 400-500).
 
 ## Feature notes
 
@@ -61,26 +95,38 @@ form - no database, no auth.
   `+server.ts` endpoints with `prerender = true`, so both regenerate on every build -
   there is no static sitemap and no external OG-image service. OG images are rendered
   with satori + `@resvg/resvg-js` (devDependencies) from the vendored brand fonts and
-  logo PNG in `src/lib/server/og/assets/`, using the **English** dictionary (URLs carry
-  no locale, so crawlers get the default locale). Every page renders
+  logo PNG in `src/lib/server/og/assets/` (Unbounded 400, Rethink Sans 600; their `kern`
+  lookups are emptied, because satori measures words unkerned but draws them kerned). The layout
+  (`og-image-element.ts`: dotted paper, blue card with a red offset shadow, kicker, title
+  and a red emphasis with the arc underline, as specified in `design-system/open-graph.md`)
+  takes its text from `meta.<page>.og` in the **English**
+  dictionary (URLs carry no locale, so crawlers get the default locale). Every page renders
   `<PageMeta page="…" />` instead of a hand-written `<svelte:head>`; it emits the
   title/description, canonical link and OG/Twitter tags (site_name, locale +
-  alternates, image dimensions/alt) with absolute URLs based on `SITE_ORIGIN`.
+  alternates, image dimensions, and an image alt built from the same English OG copy) with
+  absolute URLs based on `SITE_ORIGIN`.
   All pages are **fully prerendered** (`prerender = true` in `src/routes/+layout.ts`;
   the `[...missing]` 404 catch-all opts out) and served as static HTML from the CDN -
   keep new pages prerenderable or opt them out explicitly. Heading rule: exactly one
-  `<h1>` per page (portfolio uses an `sr-only` one; project/member names are `h2`/`h3`).
+  `<h1>` per page - the hero title (`.display-title`); project/member names are `h2`/`h3`.
+  The Organization JSON-LD (address, e-mail, social profiles) is in `src/app.html`.
 
 - **Portfolio** (`src/routes/portfolio/`): items are declared in `model.ts`
   (`portfolioListBase`), sorted most recent first (`byMostRecent`: by end date, ongoing
-  `'now'` items on top, then by start date), paginated client-side (10 per page). Each
-  item carries only structural data (url, dates, labels, priority, media urls); its
+  `'now'` items on top, then by start date), paginated client-side (`PAGE_SIZE`, 4 per
+  page). Every entry is rendered on every page and the ones outside the current page get
+  `hidden`, so the prerendered HTML carries all items and every deep-link id (the
+  prerenderer fails the build on a `/portfolio#<key>` link without a matching id). Each
+  item carries only structural data (url, dates, labels, priority, media urls, image position); its
   visible text lives in the dictionary under `$t.portfolio.projects[item.key]`.
   - **Preview images** are rendered by `ProjectImage.svelte` (shared with the home page):
     either a static `ogImageReplacement` asset or the site's Open Graph image, resolved by
     the `getOgImage` remote query (`portfolio.remote.ts`) awaited in the template inside a
     `<svelte:boundary>` with a skeleton `pending` snippet. A site without an `og:image`
-    needs an `ogImageReplacement`.
+    needs an `ogImageReplacement`. When the lookup fails or the image does not load,
+    `ProjectImage` draws the project poster: a dotted ground plus, in a slot at least 260 px
+    high, the name, the first tag and (in portfolio entries) `MMBS / NN`. An item's optional
+    `imagePosition` sets `object-position` for pictures whose subject sits off-centre.
   - **OG image cache** (`og-image.server.ts`): scrape results are kept in the Vercel
     Runtime Cache for 48 h, so visitors do not trigger a scrape. A daily Vercel cron
     (`vercel.json`) calls `/portfolio/refresh-og-images`, which re-scrapes every item
@@ -91,8 +137,8 @@ form - no database, no auth.
     most recent first. `priority` affects only this section - the portfolio page ignores it.
     The first item is the large featured tile.
   - **Deep links**: every item on the portfolio page has `id={key}`, and the home tiles
-    link to `/portfolio#<key>`. On mount the page switches to the linked item's page,
-    opens its description and scrolls to it.
+    link to `/portfolio#<key>`. An effect on the URL hash switches to the linked item's
+    page, opens its description and scrolls to it (also for hash changes on the page).
   - **rkwk** has no entry in `portfolioListBase` - that client project was paused in 2026
     and is not expected to return. Its texts (`projects.rkwk`) and image
     (`static/portfolio/rkwk/`) are kept; do not re-add the entry unless told otherwise.
@@ -103,24 +149,38 @@ form - no database, no auth.
     tile. When Oddam butelki launches, replace its screenshot, refresh its description
     (it says the app is being prepared for launch and leaves out payments at the client's
     request) and reconsider the priorities; once a site gains an `og:image`, drop its
-    replacement so the scraper takes over.
-- **Hash links across pages** (`/#contactUs`, `/portfolio#<key>`): `app.css` sets
-  `scroll-behavior: smooth` site-wide, but SvelteKit records the scroll position right
+    replacement so the scraper takes over. Both are also in the portfolio hero showcase
+    (`SHOWCASE_KEYS`), which renders images through the same `ProjectImage` fallback.
+- **Hash links across pages** (`/#contactUs`, which is the contact form itself, not the
+  consultation section around it, `/portfolio#<key>`): `app.css` sets
+  `scroll-behavior: smooth` and a `scroll-padding-top` of the sticky header's height
+  site-wide, but SvelteKit records the scroll position right
   after jumping to a hash and restores it a moment later, which rolls a smooth scroll back
   to where it started. `onNavigate` in `src/routes/+layout.svelte` therefore switches to
   instant scrolling for navigations whose target has a hash. Same-page hash links stay
-  smooth.
+  smooth. On a first load whose saved or browser locale is not English, `loadLocale` scrolls to
+  the hash target again after the switch, because the browser jumped to it in the
+  prerendered English layout.
 - **Contact form** (`src/lib/ContactForm/`): svelte-forms-lib + yup for client-side
   validation (`model.ts`), reCAPTCHA Enterprise token fetched in the browser, then the
   `sendEmailRequest` remote command (`contact-form.remote.ts`) re-validates the payload
   (class-validator), scores the token server-side and sends the email with nodemailer via
-  `mail.mmbs.pl`.
+  `mail.mmbs.pl`. The form's rows (email and phone share one) are `CONTACT_FORM_ROWS` in
+  `model.ts`; after a successful send it resets and shows a `role="status"` thank-you
+  message until the user edits it again.
+- **Services** (`src/routes/services/`): each card is an `<article>` with a transparent
+  full-card toggle button (`aria-pressed`); hover (on hover-capable pointers), keyboard
+  focus or the pressed state flips it. The back face is hidden only visually, so the
+  description stays in the accessibility tree. The "tap to see the details" hint is shown
+  only on touch screens (`hover: none`).
+- **FAQ** (`src/lib/FAQ/`): an accordion with the first item open and one open at a time;
+  closed answers are `inert`. The why-us illustration is real text (`$t.faq.why`).
 - **Game of Life easter egg** (`src/routes/cgol/`): a full-screen canvas overlay. The root
   layout renders no Header/Footer on this route, so nothing focusable sits under it.
   - **Trigger** (`trigger/`, used by the home page's "Our Team" section): clicking the team
-    photos in the order Maja, Maciej, Bartek, Szymon (not the page order) flips each photo
+    photos in the order Maciej, Maja, Bartek, Szymon (`EASTER_EGG_SEQUENCE`) flips each photo
     (`rotateX`, `MemberPhoto.svelte`) to a running oscillator from `consts/oscillators.ts`,
-    four distinct ones per run. A wrong click flips everything back (clicking Maja restarts
+    four distinct ones per run. A wrong click flips everything back (clicking Maciej restarts
     the sequence). After the last flip the page fades to black (`GameEntrance.svelte`),
     `easter-egg-found` is saved in **sessionStorage** (`src/shared/browser/session-storage.ts`,
     prefixed like the localStorage keys) and the app navigates to `/cgol`. The helpers fail

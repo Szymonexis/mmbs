@@ -17,7 +17,7 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
-	class="w-full shrink-0 select-none perspective-[2000px] max-sm:aspect-square sm:max-w-60"
+	class="h-full w-full select-none perspective-[2000px]"
 	onclick={() => easterEgg.click(memberKey)}
 >
 	<div
@@ -28,7 +28,7 @@
 		style:transition-duration="{FLIP_MS}ms"
 	>
 		<img
-			class="h-full w-full rounded-md object-cover backface-hidden"
+			class="absolute inset-0 h-full w-full rounded-md border-2 border-mmbs-blue object-cover backface-hidden"
 			src={image}
 			{alt}
 			loading="lazy"
@@ -36,7 +36,7 @@
 			draggable="false"
 		/>
 		<div
-			class="absolute inset-0 rotate-x-180 overflow-hidden rounded-md bg-black backface-hidden"
+			class="absolute inset-0 rotate-x-180 overflow-hidden rounded-md border-2 border-mmbs-blue bg-black backface-hidden"
 			aria-hidden="true"
 		>
 			{#if pattern}

@@ -1,111 +1,121 @@
 <script lang="ts">
 	import { LOGOS } from './model';
-
-	const sliderNames = ['first', 'second', 'third', 'fourth'];
 </script>
 
-<div class="footer__slider">
-	{#each sliderNames as sliderName, i (i)}
-		<div class={`footer__slider__slide footer__slider__slide--${sliderName}`}>
-			{#each LOGOS as { href, src, alt }, i (i)}
-				<a {href} target="_blank" rel="external">
-					<img {src} {alt} loading="lazy" fetchpriority="low" />
-				</a>
-			{/each}
-		</div>
-	{/each}
+<div class="tech-strip">
+	<div class="tech-track">
+		{#each [false, true] as isDuplicate (isDuplicate)}
+			<ul class="tech-group" aria-hidden={isDuplicate || undefined}>
+				{#each LOGOS as { href, src, alt } (href)}
+					<li>
+						<a
+							{href}
+							target="_blank"
+							rel="external noopener noreferrer"
+							tabindex={isDuplicate ? -1 : undefined}
+						>
+							<img {src} {alt} width="54" height="54" loading="lazy" />
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{/each}
+	</div>
 </div>
 
-<style lang="css">
-	@keyframes slideFirst {
-		from {
-			transform: translateX(0);
-		}
-
-		to {
-			transform: translateX(-100%);
-		}
-	}
-
-	@keyframes slideSecond {
-		from {
-			transform: translateX(100%);
-		}
-
-		to {
-			transform: translateX(0%);
-		}
-	}
-
-	@keyframes slideThird {
-		from {
-			transform: translateX(200%);
-		}
-
-		to {
-			transform: translateX(100%);
-		}
-	}
-
-	@keyframes slideFourth {
-		from {
-			transform: translateX(300%);
-		}
-
-		to {
-			transform: translateX(200%);
-		}
-	}
-
-	:root {
-		--animation-duration: 20s;
-		--carousel-image-size: 4rem;
-		--carousel-image-margin: 1rem;
-		--carousel-image-amount: 15;
-		--carousel-image-aspect-ratio: 1;
-	}
-
-	.footer__slider {
-		overflow: hidden;
+<style>
+	.tech-strip {
 		position: relative;
-		white-space: nowrap;
-		height: var(--carousel-image-size);
-		width: auto;
+		overflow: hidden;
+		padding: 22px 0;
+		border-top: 1px solid #d1d1d1;
+		background: var(--color-paper);
 	}
 
-	.footer__slider__slide {
+	.tech-strip::before,
+	.tech-strip::after {
 		position: absolute;
+		z-index: 2;
+		top: 0;
+		bottom: 0;
+		width: min(10vw, 130px);
+		pointer-events: none;
+		content: '';
+	}
+
+	.tech-strip::before {
+		left: 0;
+		background: linear-gradient(90deg, var(--color-paper), transparent);
+	}
+
+	.tech-strip::after {
+		right: 0;
+		background: linear-gradient(-90deg, var(--color-paper), transparent);
+	}
+
+	.tech-track {
+		display: flex;
+		width: max-content;
+		animation: technologyCarousel 39s linear infinite;
+	}
+
+	.tech-strip:hover .tech-track,
+	.tech-strip:focus-within .tech-track {
+		animation-play-state: paused;
+	}
+
+	.tech-group {
 		display: flex;
 		align-items: center;
-		flex-wrap: nowrap;
-		flex-direction: row;
-		width: calc(
-			(var(--carousel-image-size) + var(--carousel-image-margin)) * var(--carousel-image-amount)
-		);
-		height: var(--carousel-image-size);
+		gap: 48px;
+		padding-right: 48px;
 	}
 
-	.footer__slider__slide img {
+	.tech-group a {
+		display: block;
+	}
+
+	.tech-group img {
+		display: block;
+		width: 54px;
+		height: 54px;
 		object-fit: contain;
-		width: var(--carousel-image-size);
-		aspect-ratio: var(--carousel-image-aspect-ratio);
-		margin-right: var(--carousel-image-margin);
-		cursor: pointer;
+		filter: saturate(0.9);
 	}
 
-	.footer__slider__slide--first {
-		animation: var(--animation-duration) slideFirst infinite linear;
+	@keyframes technologyCarousel {
+		to {
+			transform: translateX(-50%);
+		}
 	}
 
-	.footer__slider__slide--second {
-		animation: var(--animation-duration) slideSecond infinite linear;
+	@media (max-width: 600px) {
+		.tech-group {
+			gap: 34px;
+			padding-right: 34px;
+		}
 	}
 
-	.footer__slider__slide--third {
-		animation: var(--animation-duration) slideThird infinite linear;
-	}
+	@media (prefers-reduced-motion: reduce) {
+		.tech-strip::before,
+		.tech-strip::after {
+			display: none;
+		}
 
-	.footer__slider__slide--fourth {
-		animation: var(--animation-duration) slideFourth infinite linear;
+		.tech-track {
+			width: auto;
+			justify-content: center;
+		}
+
+		.tech-group {
+			flex-wrap: wrap;
+			justify-content: center;
+			row-gap: 20px;
+			padding: 0 24px;
+		}
+
+		.tech-group[aria-hidden] {
+			display: none;
+		}
 	}
 </style>

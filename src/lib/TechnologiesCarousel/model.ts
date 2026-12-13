@@ -1,4 +1,4 @@
-const srcPrefix = 'technologies-logos';
+const srcPrefix = '/technologies-logos';
 export const LOGOS = [
 	{
 		src: `${srcPrefix}/angular.svg`,

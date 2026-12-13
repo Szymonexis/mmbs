@@ -2,14 +2,19 @@ import type { TranslationDictionary } from '$i18n';
 
 export type MemberKey = keyof TranslationDictionary['home']['ourTeam']['members'];
 
+export const HERO_WORD_INTERVAL_MS = 2400;
+export const HERO_WORD_LONG_LENGTH = 12;
+
 export const MEMBERS: {
 	key: MemberKey;
 	image: string;
+	roleIcon: string;
 	links: { name: string; icon: string; href: string }[];
 }[] = [
 	{
 		key: 'maciej',
 		image: '/people/maciej.webp',
+		roleIcon: '/home/process-2.webp',
 		links: [
 			{
 				name: 'LinkedIn',
@@ -26,6 +31,7 @@ export const MEMBERS: {
 	{
 		key: 'maja',
 		image: '/people/maja.webp',
+		roleIcon: '/home/process-1.webp',
 		links: [
 			{
 				name: 'LinkedIn',
@@ -42,6 +48,7 @@ export const MEMBERS: {
 	{
 		key: 'bartek',
 		image: '/people/bartek.webp',
+		roleIcon: '/home/process-0.webp',
 		links: [
 			{
 				name: 'LinkedIn',
@@ -53,6 +60,7 @@ export const MEMBERS: {
 	{
 		key: 'szymon',
 		image: '/people/szymon.webp',
+		roleIcon: '/home/process-3.webp',
 		links: [
 			{
 				name: 'LinkedIn',

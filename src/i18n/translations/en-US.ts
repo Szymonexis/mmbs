@@ -5,38 +5,66 @@ export const enUS = {
 		home: {
 			title: 'Home - MMBS Studio',
 			description:
-				'MMBS Studio - we build web and mobile applications, design intuitive UI/UX, and deliver custom software solutions tailored to your business.'
+				'MMBS Studio designs, codes and launches apps, online stores and websites - from the first sketch to a working product with character and concrete goals.',
+			og: {
+				kicker: 'Design · code · launch',
+				title: 'From the first sketch',
+				emphasis: 'to a working product.'
+			}
 		},
 		'404': {
 			title: '404 - MMBS Studio',
-			description: 'Oops... Seems like you have wondered far, far away'
+			description: 'Oops... Seems like you have wandered far, far away'
 		},
 		faq: {
 			title: 'FAQ - MMBS Studio',
 			description:
-				'Frequently asked questions about working with MMBS Studio - learn about our process, technologies, and collaboration model.'
+				'Everything clear? It will be in a moment. Straightforward answers, without technical jargon, to the questions most often asked before working with MMBS Studio.',
+			og: {
+				kicker: 'Questions & answers',
+				title: 'Everything clear?',
+				emphasis: 'It will be in a moment.'
+			}
 		},
 		portfolio: {
 			title: 'Portfolio - MMBS Studio',
 			description:
-				'Explore MMBS Studio portfolio - real-world web and mobile projects that help companies achieve their digital goals.'
+				'Selected MMBS Studio work - apps, websites, online stores and SaaS products that turn business needs into products that work.',
+			og: {
+				kicker: 'Selected work',
+				title: "We don't just make websites.",
+				emphasis: 'We build things that work.'
+			}
 		},
 		services: {
 			title: 'Services - MMBS Studio',
 			description:
-				'Discover MMBS Studio services: full-cycle application development, website design, and technical support tailored for businesses and startups.'
+				'The idea is just the start - we deliver the rest. Websites, online stores, SEO / SEM, visual identity, design and app development by MMBS Studio.',
+			og: {
+				kicker: 'What we can do for you',
+				title: 'The idea is just the start.',
+				emphasis: 'We deliver the rest.'
+			}
 		}
 	},
 	header: {
-		home: 'Home',
-		services: 'Services',
-		portfolio: 'Portfolio',
-		faq: 'FAQ',
-		contactUs: 'Contact Us'
+		nav: {
+			home: 'Home',
+			services: 'Services',
+			portfolio: 'Portfolio',
+			faq: 'FAQ',
+			contactUs: 'Contact us'
+		},
+		homeLink: 'MMBS Studio - home page',
+		openMenu: 'Open menu',
+		closeMenu: 'Close menu',
+		changeLanguage: 'Change language'
 	},
 	'404': {
-		message: 'Oops... Seems like you have wondered far, far away',
-		cta: 'Go back'
+		kicker: 'Error 404',
+		title: "This page doesn't exist",
+		message: 'Oops... Seems like you have wandered far, far away',
+		cta: 'Back to the home page'
 	},
 	footer: {
 		mmbsBrandInfo: 'MMBS Studio is a brand of',
@@ -44,46 +72,50 @@ export const enUS = {
 		nip: 'NIP: 7272867774',
 		regon: 'REGON: 524884230',
 		addressLine1: 'al. Adama Mickiewicza 4 m. 5',
-		addressLine2: '90-050, Łódź, Poland'
+		addressLine2: '90-050 Łódź, Poland'
 	},
 	contactForm: {
-		title: 'Contact Us',
-		button: 'Send',
+		kicker: 'For a good start',
+		title: 'Write to us',
+		lead: 'Tell us briefly about your idea. We will get back to you with questions and a first direction.',
+		responseTime: 'We usually reply within 1-2 business days.',
+		button: 'Send message',
+		success: 'Thank you! Your message is on its way - we will be in touch soon.',
 		submitError: 'Something went wrong. Please try again later.',
 		form: {
 			name: {
 				label: 'Your name',
-				placeholder: 'Jane Doe',
+				placeholder: 'How should we address you?',
 				errors: {
 					required: 'Name is required.'
 				}
 			},
 			companyName: {
-				label: 'Your company name',
-				placeholder: 'Company Ltd.',
+				label: 'Company name',
+				placeholder: 'Company or brand',
 				errors: {
 					required: 'Company name is required.'
 				}
 			},
 			email: {
 				label: 'Email',
-				placeholder: 'email@example.com',
+				placeholder: 'hello@company.com',
 				errors: {
 					required: 'Email is required.',
 					invalid: 'Please enter a valid email address.'
 				}
 			},
 			phone: {
-				label: 'Phone Number',
-				placeholder: '(+XX) XXX XXX XXXX',
+				label: 'Phone',
+				placeholder: '+44 0000 000 000',
 				errors: {
 					required: 'Phone number is required.',
 					invalid: "Phone number can only contain numbers, spaces, '+' and '-'."
 				}
 			},
 			message: {
-				label: 'Your message',
-				placeholder: 'Describe what you need',
+				label: 'Your idea',
+				placeholder: 'What do you want to create?',
 				errors: {
 					required: 'Message is required.'
 				}
@@ -92,18 +124,36 @@ export const enUS = {
 	},
 	home: {
 		hero: {
+			kicker: 'design · code · launch',
 			top: 'We will create',
 			bottom: 'just for you',
-			carousel: ['Application', 'Store', 'Website', 'Logo', 'Design', 'SEO/SEM']
+			carousel: ['an app', 'an online store', 'a website', 'SEO / SEM', 'a logo', 'a design'],
+			lead: 'From the first sketch to a working product. We create digital solutions that have character and deliver on concrete goals.',
+			primaryCta: 'Book a free consultation',
+			secondaryCta: 'See our work',
+			proof: {
+				products: ({ count }: { count: number }): string =>
+					count === 1 ? 'delivered\nproduct' : 'delivered\nproducts',
+				specialists: 'specialists\nin one team',
+				partner: 'partner from idea\nto launch'
+			},
+			motion: {
+				codeTag: 'idea',
+				code: 'design + code',
+				badge: 'Good\ndirection',
+				design: 'UX / UI',
+				develop: 'CODE',
+				launch: 'LAUNCH'
+			}
 		},
 		ourProjects: {
-			title: 'Our Projects'
+			title: 'Our projects'
 		},
 		process: {
-			title: 'Free Consultation',
+			title: 'Free consultation',
 			steps: [
 				{
-					title: 'Contact Us',
+					title: 'Contact us',
 					description:
 						'Send a message here, on Facebook, or give us a call - whatever suits you best. Describe your idea! Together we’ll consider the best solutions tailored to you. At this stage, you’ll also receive a preliminary estimate and timeline.'
 				},
@@ -118,18 +168,18 @@ export const enUS = {
 						'Time to bring your idea into the digital space. Our code masters will ensure your product is as functional and responsive as possible.'
 				},
 				{
-					title: 'Finished Product',
+					title: 'Finished product',
 					description: 'Now you can enjoy your completed product and count on our ongoing support.'
 				}
 			]
 		},
 		ourTeam: {
-			title: 'Our Team',
-			togetherPhotoAlt: 'MMBS team',
+			title: 'Our team',
 			members: {
 				maja: {
 					name: 'Maja',
 					position: 'Graphic Designer',
+					roleMark: 'DESIGN',
 					descriptionParts: [
 						'I am a graduate of the Graphic Design program at the University of Social Sciences, with extensive experience in designing visual communication.',
 						'At MMBS, I am responsible for creating projects that combine high aesthetics, intuitiveness, and full alignment with the client’s strategic goals. My priority is to design cohesive and functional visual solutions that effectively engage audiences and strengthen brand identity.'
@@ -138,6 +188,7 @@ export const enUS = {
 				szymon: {
 					name: 'Szymon',
 					position: 'Software Developer',
+					roleMark: 'DEV / OPS',
 					descriptionParts: [
 						'Programming is my passion. Creating systems and writing code make me feel like the creator of my own world.',
 						'At MMBS, I manage projects and work in areas such as WebDev, DevOps, and Cloud, combined with technologies like Go, TypeScript, and SQL/No-SQL. My extensive and diverse experience enables me to select the ideal technologies to meet client requirements, and as a graduate of the University of Łódź, I continuously strive to develop my skills.'
@@ -146,6 +197,7 @@ export const enUS = {
 				maciej: {
 					name: 'Maciej',
 					position: 'Software Developer',
+					roleMark: 'DEV',
 					descriptionParts: [
 						'I am an enthusiast of algorithmics and passionate about creating intuitive user interfaces and IT solutions tailored to the client.',
 						'At MMBS, I develop software that not only meets technical requirements but, above all, addresses real user needs and the strategic goals of organizations. My professional experience, supported by a degree in Computer Science from the Faculty of Mathematics and Computer Science at the University of Łódź, focuses on designing and developing ERP, CRM, and CMS systems, as well as business applications that enhance the efficiency and reliability of company processes.'
@@ -154,67 +206,72 @@ export const enUS = {
 				bartek: {
 					name: 'Bartek',
 					position: 'Project Manager & Business Analyst',
+					roleMark: 'PM',
 					descriptionParts: [
 						'Conversations are my element. I enjoy listening and asking questions that lead to new ideas. This is exactly what helps me truly understand what really matters to the people and projects I work on.',
 						'At MMBS, I focus on business development and coordinating client relations to ensure every collaboration is based on partnership and transparency. Beyond the strictly technological world, I am involved in fundraising, HR, and management within various organizations centered around people. I also have experience in coordinating and organizing scientific conferences. I am a student at Lodz University of Technology, pursuing Actuarial Science and Financial Analysis as well as Management.'
 					]
 				}
 			}
+		},
+		cta: {
+			title: 'Still have questions?',
+			lead: 'Tell us what you are planning. We will help you choose the right direction.',
+			button: "Let's talk"
 		}
 	},
 	services: {
+		intro: {
+			kicker: 'What we can do for you',
+			title: 'The idea is just the start.',
+			emphasis: 'We deliver the rest.',
+			lead: 'We design, code and launch digital products that are easy to use, look good and support business growth.',
+			areas: 'areas of\nsupport',
+			notes: {
+				web: 'WEB',
+				app: 'APP',
+				brand: 'BRAND'
+			}
+		},
+		hint: 'tap to see the details',
+		cardSignature: 'MMBS / SERVICES',
+		toggleDetails: ({ title }: { title: string }) => `${title} - show details`,
 		cards: [
 			{
 				title: 'Websites',
 				description:
-					'We create modern, responsive, and aesthetic websites tailored to your needs. We ensure intuitive navigation, clarity, and functionality so your clients will enjoy coming back to your site.',
-				image: {
-					alt: 'Websites'
-				}
+					'We create modern, responsive, and aesthetic websites tailored to your needs. We ensure intuitive navigation, clarity, and functionality so your clients will enjoy coming back to your site.'
 			},
 			{
-				title: 'Online Stores',
+				title: 'Online stores',
 				description:
-					'We design functional and easy-to-use online stores that support your sales and business growth. An intuitive interface, security, and full responsiveness are our standard.',
-				image: {
-					alt: 'Online Stores'
-				}
+					'We design functional and easy-to-use online stores that support your sales and business growth. An intuitive interface, security, and full responsiveness are our standard.'
 			},
 			{
 				title: 'SEO / SEM',
 				description:
-					"We take care of your brand's visibility online. With effective SEO and SEM campaigns, you’ll attract more customers and boost sales-right where they’re looking for your offer.",
-				image: {
-					alt: 'SEO / SEM'
-				}
+					"We take care of your brand's visibility online. With effective SEO and SEM campaigns, you’ll attract more customers and boost sales-right where they’re looking for your offer."
 			},
 			{
-				title: 'Logo and Visual Identity',
+				title: 'Logo and visual identity',
 				description:
-					'We create cohesive and memorable visual identities that reflect the character of your brand. From logo to colors and typography-everything refined with your audience in mind.',
-				image: {
-					alt: 'Logo and Visual Identity'
-				}
+					'We create cohesive and memorable visual identities that reflect the character of your brand. From logo to colors and typography-everything refined with your audience in mind.'
 			},
 			{
 				title: 'Design',
 				description:
-					'We design aesthetic and functional interfaces that grab attention and enhance usability. We focus on clarity, detail, and user experience.',
-				image: {
-					alt: 'Design'
-				}
+					'We design aesthetic and functional interfaces that grab attention and enhance usability. We focus on clarity, detail, and user experience.'
 			},
 			{
-				title: 'App Development',
+				title: 'App development',
 				description:
-					'We design and develop modern mobile and web applications-intuitive, efficient, and tailored to your business goals. From idea to deployment.',
-				image: {
-					alt: 'App Development'
-				}
+					'We design and develop modern mobile and web applications-intuitive, efficient, and tailored to your business goals. From idea to deployment.'
 			}
 		],
 		howItWorks: {
-			title: 'How It Works',
+			kicker: 'Our process',
+			title: 'How does it work?',
+			lead: 'No black boxes and no unpleasant surprises. You always know which stage we are at and what happens next.',
 			steps: [
 				{
 					title: 'Contact',
@@ -233,7 +290,7 @@ export const enUS = {
 					description: 'We create an initial idea for the look and functionality.'
 				},
 				{
-					title: 'Graphic Design',
+					title: 'Graphic design',
 					description: 'We develop a thoughtful and aesthetically pleasing design.'
 				},
 				{
@@ -245,7 +302,7 @@ export const enUS = {
 					description: 'We develop the website or app according to the design.'
 				},
 				{
-					title: 'Testing and Revisions',
+					title: 'Testing and revisions',
 					description: 'We check the functionality and make any necessary changes.'
 				},
 				{
@@ -256,29 +313,57 @@ export const enUS = {
 		}
 	},
 	portfolio: {
-		readLess: 'Close full description',
-		readMore: 'Show full description',
+		hero: {
+			kicker: 'Selected work',
+			title: "We don't just make websites.",
+			emphasis: 'We build things that work.',
+			rotator: {
+				before: 'We design',
+				words: ['apps', 'websites', 'online stores', 'brands', 'SaaS products'],
+				after: ' with a clear purpose.'
+			},
+			lead: 'From the first sketch to launch and further development. See how we turn business needs into products that work.',
+			cta: 'See case studies'
+		},
+		showcase: {
+			hyzo: 'SaaS / AI',
+			oddamButelki: 'Mobile app',
+			ngxMetaPixel: 'Open source',
+			count: ({ count }: { count: number }): string =>
+				count === 1 ? 'project\nand counting' : 'projects\nand counting'
+		},
+		openProject: 'Explore the project',
+		closeProject: 'Collapse description',
+		visitProject: 'See the project online',
+		openWebsite: ({ title }: { title: string }) => `Open the ${title} website`,
 		relatedAssets: 'Related assets',
 		dates: {
-			label: ({ fromDate, toDate }: { fromDate: string; toDate: string }) =>
-				`From <b>${fromDate}</b> to <b>${toDate}</b>`,
-			now: 'Now'
+			range: ({ from, to }: { from: string; to: string }) => `${from} – ${to}`,
+			now: 'now'
 		},
 		label: {
 			client: 'Client project',
-			inHouse: 'In-House project',
-			openSource: 'Open Source',
+			inHouse: 'In-house project',
+			openSource: 'Open source',
 			partner: 'Partner'
 		},
 		pagination: {
-			previous: 'Previous',
-			next: 'Next',
-			page: ({ current, total }: { current: number; total: number }) =>
-				`Page <b>${current}</b> of <b>${total}</b>`
+			label: 'Portfolio pagination',
+			previous: 'Previous page',
+			next: 'Next page',
+			page: ({ page }: { page: string }) => `Page ${page}`,
+			of: 'of',
+			projects: ({ count }: { count: number }): string => (count === 1 ? 'project' : 'projects')
+		},
+		cta: {
+			kicker: 'Your project could be next',
+			title: "Got an idea? Let's give it shape.",
+			button: "Let's talk"
 		},
 		projects: {
 			oddamButelki: {
 				title: 'Oddam butelki',
+				tags: ['Mobile app', 'Backend', 'Admin panel'],
 				shortDescription:
 					'A mobile app for Android and iOS that connects people who want to give away deposit bottles with collectors, complete with a backend and an admin panel for the platform owner.',
 				description: [
@@ -289,6 +374,7 @@ export const enUS = {
 			},
 			creativink: {
 				title: 'CreativInk',
+				tags: ['Web app', 'AI', 'Community'],
 				shortDescription:
 					'A web app that turns recordings of tabletop RPG sessions into comics - from the transcript and speaker attribution, through scenes and a script, to drawn and lettered pages ready to share.',
 				description: [
@@ -299,6 +385,7 @@ export const enUS = {
 			},
 			rkwk: {
 				title: 'Internal ERP System for RK Wasserkraft GmbH',
+				tags: ['ERP', 'Internal system', 'Multilingual'],
 				shortDescription:
 					'A custom-built internal ERP system for a Berlin-based building services engineering firm, covering employee management, tool and workwear tracking, work project coordination, and worker accommodation.',
 				description: [
@@ -309,6 +396,7 @@ export const enUS = {
 			},
 			viviena: {
 				title: 'Viviena',
+				tags: ['Website', 'CMS', 'SEO'],
 				shortDescription:
 					'A website for the Viviena Association, a nonprofit focused on practical financial education for young people.',
 				description: [
@@ -319,6 +407,7 @@ export const enUS = {
 			},
 			atexprint: {
 				title: 'ATEX Print',
+				tags: ['Website', 'UX/UI', 'Lead generation'],
 				shortDescription:
 					'A promotional website for a textile printing company specializing in sublimation printing and other textile services.',
 				description: [
@@ -329,6 +418,7 @@ export const enUS = {
 			},
 			hyzo: {
 				title: 'Hyzo',
+				tags: ['SaaS', 'AI', 'Partnership'],
 				shortDescription:
 					'A project management SaaS for freelancers and small teams, where AI turns client emails, documents, and briefs into ready-to-do tasks.',
 				description: [
@@ -339,6 +429,7 @@ export const enUS = {
 			},
 			bezstresowo: {
 				title: 'Bezstresowo',
+				tags: ['E-commerce', 'Bookings', 'SvelteKit'],
 				shortDescription:
 					'A website for psychotherapist Olesya Haiduk. The service includes an e-commerce module, a therapy booking system, and functionality for publishing blog articles.',
 				description: [
@@ -349,6 +440,7 @@ export const enUS = {
 			},
 			powerivanchukova: {
 				title: 'Power Ivanchukova',
+				tags: ['Automations', 'Stripe', 'Multilingual'],
 				shortDescription:
 					'A site for Yevheniia Ivanchukova, a fitness coach, with some light shop capabilities and automations',
 				mediaList: {
@@ -363,6 +455,7 @@ export const enUS = {
 			},
 			ngxMetaPixel: {
 				title: 'ngx-meta-pixel',
+				tags: ['Angular', 'TypeScript', 'Open source'],
 				shortDescription:
 					'An Angular package designed to simplify the integration of Meta Pixel into projects',
 				description: [
@@ -372,6 +465,7 @@ export const enUS = {
 			},
 			zuzannaLucinska: {
 				title: 'Zuzanna Lucińska',
+				tags: ['Website', 'Branding', 'Responsive'],
 				shortDescription:
 					'A site for Zuzanna Lucińska, a notary, serving as her business card website',
 				description: []
@@ -379,10 +473,30 @@ export const enUS = {
 		}
 	},
 	faq: {
+		hero: {
+			kicker: 'Questions & answers',
+			title: 'Everything clear?',
+			emphasis: 'It will be in a moment.',
+			lead: 'Straight to the point and without technical jargon. We have gathered answers to the questions that most often come up before we start working together.'
+		},
+		why: {
+			kicker: 'Why',
+			title: 'MMBS?',
+			lead: 'because a good product\nis more than code',
+			points: [
+				{ title: 'Creatively', description: 'no templates' },
+				{ title: 'Humanly', description: 'clearly and as partners' },
+				{ title: 'Good code', description: 'solid foundations' },
+				{ title: 'Mindfully', description: 'of your business' }
+			]
+		},
 		title: 'Frequently asked questions',
-		whyUsImage: {
-			src: '/faq/why-us_en-US.webp',
-			alt: 'Why us?'
+		counter: ({ count }: { count: string }) => `FAQ / ${count}`,
+		lead: "Can't find the answer you are looking for? Write to us - we will be happy to talk about your idea.",
+		contact: {
+			kicker: 'Have another question?',
+			title: 'Ask. It costs nothing.',
+			button: 'Write to us'
 		},
 		items: [
 			{

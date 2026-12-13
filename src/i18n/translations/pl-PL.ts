@@ -1,11 +1,29 @@
 import type { TranslationDictionary } from './en-US';
 
+const plural = (count: number, one: string, few: string, many: string) => {
+	if (count === 1) {
+		return one;
+	}
+
+	const lastDigit = count % 10;
+	const lastTwoDigits = count % 100;
+
+	return lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)
+		? few
+		: many;
+};
+
 export const plPL = {
 	meta: {
 		home: {
 			title: 'Strona główna - MMBS Studio',
 			description:
-				'MMBS Studio - tworzymy aplikacje webowe i mobilne, projektujemy intuicyjne UI/UX oraz dostarczamy dedykowane rozwiązania programistyczne dopasowane do Twojego biznesu.'
+				'MMBS Studio projektuje, koduje i wdraża aplikacje, sklepy i strony internetowe - od pierwszego szkicu po działający produkt, który realizuje konkretne cele.',
+			og: {
+				kicker: 'Projektujemy · kodujemy · wdrażamy',
+				title: 'Od pierwszego szkicu',
+				emphasis: 'po działający produkt.'
+			}
 		},
 		'404': {
 			title: '404 - MMBS Studio',
@@ -14,29 +32,52 @@ export const plPL = {
 		faq: {
 			title: 'FAQ - MMBS Studio',
 			description:
-				'Najczęściej zadawane pytania dotyczące współpracy z MMBS Studio - poznaj nasz proces, technologie oraz model współpracy.'
+				'Wszystko jasne? Za chwilę będzie. Konkretne odpowiedzi bez technicznego żargonu na pytania zadawane najczęściej przed rozpoczęciem współpracy z MMBS Studio.',
+			og: {
+				kicker: 'Pytania i odpowiedzi',
+				title: 'Wszystko jasne?',
+				emphasis: 'Za chwilę będzie.'
+			}
 		},
 		portfolio: {
-			title: 'Portfolio - MMBS Studio',
+			title: 'Realizacje - MMBS Studio',
 			description:
-				'Poznaj portfolio MMBS Studio - rzeczywiste projekty webowe i mobilne, które pomagają firmom osiągać ich cele cyfrowe.'
+				'Wybrane realizacje MMBS Studio - aplikacje, strony, sklepy i produkty SaaS, w których potrzeby biznesowe zamieniamy w działające produkty.',
+			og: {
+				kicker: 'Wybrane realizacje',
+				title: 'Nie robimy tylko stron.',
+				emphasis: 'Budujemy rzeczy, które działają.'
+			}
 		},
 		services: {
-			title: 'Usługi - MMBS Studio',
+			title: 'Oferta - MMBS Studio',
 			description:
-				'Poznaj usługi MMBS Studio: kompleksowe tworzenie aplikacji, projektowanie stron internetowych oraz wsparcie techniczne dopasowane do firm i startupów.'
+				'Pomysł to początek - my dowozimy resztę. Strony i sklepy internetowe, SEO / SEM, identyfikacja wizualna, design i tworzenie aplikacji w MMBS Studio.',
+			og: {
+				kicker: 'Co możemy dla Ciebie zrobić',
+				title: 'Pomysł to początek.',
+				emphasis: 'My dowozimy resztę.'
+			}
 		}
 	},
 	header: {
-		home: 'Strona Główna',
-		services: 'Oferta',
-		portfolio: 'Portfolio',
-		faq: 'FAQ',
-		contactUs: 'Kontakt'
+		nav: {
+			home: 'Strona główna',
+			services: 'Oferta',
+			portfolio: 'Realizacje',
+			faq: 'FAQ',
+			contactUs: 'Napisz do nas'
+		},
+		homeLink: 'MMBS Studio - strona główna',
+		openMenu: 'Otwórz menu',
+		closeMenu: 'Zamknij menu',
+		changeLanguage: 'Zmień język'
 	},
 	'404': {
+		kicker: 'Błąd 404',
+		title: 'Ta strona nie istnieje',
 		message: 'Ups... Wygląda na to, że zbłądziłeś bardzo, bardzo daleko',
-		cta: 'Wróć'
+		cta: 'Wróć na stronę główną'
 	},
 	footer: {
 		mmbsBrandInfo: 'MMBS Studio jest marką',
@@ -44,46 +85,50 @@ export const plPL = {
 		nip: 'NIP: 7272867774',
 		regon: 'REGON: 524884230',
 		addressLine1: 'al. Adama Mickiewicza 4 m. 5',
-		addressLine2: '90-050, Łódź, Poland'
+		addressLine2: '90-050 Łódź, Polska'
 	},
 	contactForm: {
-		title: 'Skontaktuj się z nami',
-		button: 'Wyślij',
+		kicker: 'Na dobry początek',
+		title: 'Napisz do nas',
+		lead: 'Opowiedz krótko o swoim pomyśle. Odezwiemy się z pytaniami i pierwszym kierunkiem działania.',
+		responseTime: 'Odpowiadamy zwykle w ciągu 1-2 dni roboczych.',
+		button: 'Wyślij wiadomość',
+		success: 'Dziękujemy! Wiadomość jest już w drodze - wkrótce się odezwiemy.',
 		submitError: 'Coś poszło nie tak. Spróbuj ponownie później.',
 		form: {
 			name: {
 				label: 'Twoje imię',
-				placeholder: 'Joanna Kowalska',
+				placeholder: 'Jak się do Ciebie zwracać?',
 				errors: {
 					required: 'Imię jest wymagane.'
 				}
 			},
 			companyName: {
-				label: 'Nazwa twojej firmy',
-				placeholder: 'Firma sp. z o.o.',
+				label: 'Nazwa firmy',
+				placeholder: 'Firma lub marka',
 				errors: {
 					required: 'Nazwa firmy jest wymagana.'
 				}
 			},
 			email: {
 				label: 'Email',
-				placeholder: 'email@przyklad.com',
+				placeholder: 'hello@firma.pl',
 				errors: {
 					required: 'Adres email jest wymagany.',
 					invalid: 'Wprowadź poprawny adres email.'
 				}
 			},
 			phone: {
-				label: 'Twój numer telefonu',
-				placeholder: '(+XX) XXX XXX XXX',
+				label: 'Telefon',
+				placeholder: '+48 000 000 000',
 				errors: {
 					required: 'Numer telefonu jest wymagany.',
 					invalid: "Numer telefonu może zawierać tylko cyfry, spacje, '+' i '-'."
 				}
 			},
 			message: {
-				label: 'Twoja wiadomość',
-				placeholder: 'Opisz, czego potrzebujesz',
+				label: 'Twój pomysł',
+				placeholder: 'Co chcesz stworzyć?',
 				errors: {
 					required: 'Wiadomość jest wymagana.'
 				}
@@ -92,15 +137,45 @@ export const plPL = {
 	},
 	home: {
 		hero: {
+			kicker: 'projektujemy · kodujemy · wdrażamy',
 			top: 'Stworzymy',
 			bottom: 'specjalnie dla Ciebie',
-			carousel: ['Aplikację', 'Sklep', 'Stronę www', 'Logo', 'Projekt', 'SEO/SEM']
+			carousel: [
+				'aplikację',
+				'sklep internetowy',
+				'stronę internetową',
+				'SEO / SEM',
+				'logo',
+				'design'
+			],
+			lead: 'Od pierwszego szkicu po działający produkt. Tworzymy cyfrowe rozwiązania, które mają charakter i realizują konkretne cele.',
+			primaryCta: 'Umów bezpłatną konsultację',
+			secondaryCta: 'Zobacz realizacje',
+			proof: {
+				products: ({ count }) =>
+					plural(
+						count,
+						'zrealizowany\nprodukt',
+						'zrealizowane\nprodukty',
+						'zrealizowanych\nproduktów'
+					),
+				specialists: 'specjalistów\nw jednym zespole',
+				partner: 'partner od pomysłu\ndo wdrożenia'
+			},
+			motion: {
+				codeTag: 'idea',
+				code: 'design + code',
+				badge: 'Dobry\nkierunek',
+				design: 'UX / UI',
+				develop: 'CODE',
+				launch: 'LAUNCH'
+			}
 		},
 		ourProjects: {
-			title: 'Nasze projekty'
+			title: 'Nasze realizacje'
 		},
 		process: {
-			title: 'Darmowa konsultacja',
+			title: 'Bezpłatna konsultacja',
 			steps: [
 				{
 					title: 'Skontaktuj się z nami',
@@ -108,7 +183,7 @@ export const plPL = {
 						'Napisz tutaj, na Facebooku lub zadzwoń - jak Ci wygodnie. Opisz swój pomysł! Razem rozważymy najlepsze rozwiązania dopasowane do Ciebie. Na tym etapie otrzymasz także wstępną wycenę i termin realizacji.'
 				},
 				{
-					title: 'Projektowanie',
+					title: 'Projekt',
 					description:
 						'Nasz grafik zabłyśnie na tym etapie, przygotowując koncepcje i wizualizacje, które oddają charakter Twojej firmy i preferencje Twoich odbiorców.'
 				},
@@ -126,11 +201,11 @@ export const plPL = {
 		},
 		ourTeam: {
 			title: 'Nasz zespół',
-			togetherPhotoAlt: 'Zespół MMBS',
 			members: {
 				maja: {
 					name: 'Maja',
-					position: 'Projektant Graficzny',
+					position: 'Projektantka graficzna',
+					roleMark: 'DESIGN',
 					descriptionParts: [
 						'Jestem absolwentką kierunku Grafika w Społecznej Akademii Nauk, z bogatym doświadczeniem w projektowaniu komunikacji wizualnej.',
 						'W MMBS odpowiadam za kreację projektów, które łączą w sobie wysoką estetykę, intuicyjność i pełną zgodność z celami strategicznymi klienta. Moim priorytetem jest tworzenie spójnych i funkcjonalnych rozwiązań wizualnych, które skutecznie angażują odbiorców i wzmacniają tożsamość marki.'
@@ -138,15 +213,17 @@ export const plPL = {
 				},
 				szymon: {
 					name: 'Szymon',
-					position: 'Software Developer',
+					position: 'Programista',
+					roleMark: 'DEV / OPS',
 					descriptionParts: [
-						'Programowanie to moja pasja. Tworzenie systemów, pisanie kodu sprawiają, że czuję się jak twórca własnego świata. ',
+						'Programowanie to moja pasja. Tworzenie systemów, pisanie kodu sprawiają, że czuję się jak twórca własnego świata.',
 						'W MMBS zajmuję się prowadzeniem projektów oraz dziedzinami takimi jak WebDev, DevOps, Cloud w połączeniu z technologiami takimi jak Go, Typescript, SQL/No-SQL. Moje wieloletnie i różnorodne doświadczenie sprawia, że jestem w stanie dobrać idealne technologie pod wymagania klientów, a jako absolwent Uniwersytetu Łódzkiego, nieustannie dążę do rozwoju swoich kompetencji.'
 					]
 				},
 				maciej: {
 					name: 'Maciej',
-					position: 'Software Developer',
+					position: 'Programista',
+					roleMark: 'DEV',
 					descriptionParts: [
 						'Jestem fascynatem algorytmiki oraz pasjonuję się tworzeniem intuicyjnych interfejsów użytkownika i rozwiązań informatycznych dopasowanych do klienta.',
 						'W MMBS tworzę oprogramowanie, które nie tylko spełnia wymagania techniczne, ale przede wszystkim odpowiada na realne potrzeby użytkowników i cele strategiczne organizacji. Moje doświadczenie zawodowe, poparte ukończonymi studiami informatycznymi na Wydziale matematyki i informatyki Uniwersytetu Łódzkiego, koncentruje się na projektowaniu i rozwijaniu systemów klasy ERP, CRM, CMS oraz aplikacji biznesowych, które zwiększają efektywność i niezawodność procesów w firmach.'
@@ -154,68 +231,73 @@ export const plPL = {
 				},
 				bartek: {
 					name: 'Bartek',
-					position: 'Project Manager & Analityk Biznesowy',
+					position: 'Kierownik projektu i analityk biznesowy',
+					roleMark: 'PM',
 					descriptionParts: [
 						'Rozmowy to mój żywioł. Lubię słuchać i zadawać pytania, które prowadzą do nowych pomysłów. Właśnie dzięki temu najlepiej rozumiem, co naprawdę jest ważne dla ludzi i projektów, nad którymi pracuję.',
 						'W MMBS koncentruję się na rozwoju biznesu i koordynowaniu kontaktu z klientami, tak aby każda współpraca była partnerska i transparentna. Poza światem stricte technologicznym działam w obszarach fundraisingu, HR i zarządzania w różnych organizacjach, które skupiają się na ludziach. Mam również doświadczenie w koordynowaniu i organizowaniu konferencji naukowych. Jestem studentem na Politechnice Łódzkiej na kierunku Aktuariat i Analiza Finansowa oraz Zarządzanie.'
 					]
 				}
 			}
+		},
+		cta: {
+			title: 'Masz jeszcze pytania?',
+			lead: 'Opowiedz nam, co planujesz. Pomożemy Ci wybrać właściwy kierunek.',
+			button: 'Porozmawiajmy'
 		}
 	},
 	services: {
+		intro: {
+			kicker: 'Co możemy dla Ciebie zrobić',
+			title: 'Pomysł to początek.',
+			emphasis: 'My dowozimy resztę.',
+			lead: 'Projektujemy, kodujemy i wdrażamy cyfrowe produkty, które są wygodne w użyciu, dobrze wyglądają i wspierają rozwój biznesu.',
+			areas: 'obszarów\nwsparcia',
+			notes: {
+				web: 'WEB',
+				app: 'APP',
+				brand: 'BRAND'
+			}
+		},
+		hint: 'dotknij, żeby poznać szczegóły',
+		cardSignature: 'MMBS / OFERTA',
+		toggleDetails: ({ title }) => `${title} - pokaż szczegóły`,
 		cards: [
 			{
 				title: 'Strony internetowe',
 				description:
-					'Tworzymy nowoczesne, responsywne strony internetowe dopasowane do Twoich potrzeb - estetyczne, intuicyjne i funkcjonalne, by klienci chętnie wracali.',
-				image: {
-					alt: 'Strony internetowe'
-				}
+					'Tworzymy nowoczesne, responsywne strony internetowe dopasowane do Twoich potrzeb - estetyczne, intuicyjne i funkcjonalne, by klienci chętnie wracali.'
 			},
 			{
 				title: 'Sklepy internetowe',
 				description:
-					'Projektujemy wygodne, funkcjonalne sklepy online wspierające sprzedaż i rozwój biznesu. Intuicyjny interfejs, bezpieczeństwo i responsywność to standard.',
-				image: {
-					alt: 'Sklepy internetowe'
-				}
+					'Projektujemy wygodne, funkcjonalne sklepy online wspierające sprzedaż i rozwój biznesu. Intuicyjny interfejs, bezpieczeństwo i responsywność to standard.'
 			},
 			{
 				title: 'SEO / SEM',
 				description:
-					'Zadbamy o widoczność Twojej marki w internecie. Dzięki skutecznemu SEO i kampaniom SEM przyciągniesz więcej klientów i zwiększysz sprzedaż - dokładnie tam, gdzie szukają Twojej oferty.',
-				image: {
-					alt: 'SEO / SEM'
-				}
+					'Zadbamy o widoczność Twojej marki w internecie. Dzięki skutecznemu SEO i kampaniom SEM przyciągniesz więcej klientów i zwiększysz sprzedaż - dokładnie tam, gdzie szukają Twojej oferty.'
 			},
 			{
-				title: 'Logo i branding',
+				title: 'Logo i identyfikacja wizualna',
 				description:
-					'Tworzymy spójne i zapadające w pamięć identyfikacje wizualne, które oddają charakter Twojej marki. Od logotypu po kolory i typografię - wszystko dopracowane z myślą o Twoich odbiorcach.',
-				image: {
-					alt: 'Logo i branding'
-				}
+					'Tworzymy spójne i zapadające w pamięć identyfikacje wizualne, które oddają charakter Twojej marki. Od logotypu po kolory i typografię - wszystko dopracowane z myślą o Twoich odbiorcach.'
 			},
 			{
 				title: 'Design',
 				description:
-					'Projektujemy estetyczne i funkcjonalne interfejsy, które przyciągają uwagę i ułatwiają korzystanie z produktu. Stawiamy na przejrzystość, detale i doświadczenie użytkownika.',
-				image: {
-					alt: 'Design'
-				}
+					'Projektujemy estetyczne i funkcjonalne interfejsy, które przyciągają uwagę i ułatwiają korzystanie z produktu. Stawiamy na przejrzystość, detale i doświadczenie użytkownika.'
 			},
 			{
 				title: 'Tworzenie aplikacji',
 				description:
-					'Projektujemy i rozwijamy nowoczesne aplikacje mobilne i webowe - intuicyjne, wydajne i dopasowane do Twoich celów biznesowych. Od pomysłu po wdrożenie.',
-				image: {
-					alt: 'Tworzenie aplikacji'
-				}
+					'Projektujemy i rozwijamy nowoczesne aplikacje mobilne i webowe - intuicyjne, wydajne i dopasowane do Twoich celów biznesowych. Od pomysłu po wdrożenie.'
 			}
 		],
 		howItWorks: {
-			title: 'Jak to działa',
+			kicker: 'Nasz proces',
+			title: 'Jak to działa?',
+			lead: 'Bez czarnych skrzynek i zbędnych niespodzianek. Wiesz, na jakim etapie jesteśmy i co wydarzy się dalej.',
 			steps: [
 				{
 					title: 'Kontakt',
@@ -250,34 +332,63 @@ export const plPL = {
 					description: 'Sprawdzamy działanie i wprowadzamy ewentualne poprawki.'
 				},
 				{
-					title: 'Publikacja',
+					title: 'Wdrożenie',
 					description: 'Publikujemy gotowy produkt i wspieramy Cię po wdrożeniu.'
 				}
 			]
 		}
 	},
 	portfolio: {
-		readLess: 'Zamknij pełny opis',
-		readMore: 'Pokaż pełny opis',
+		hero: {
+			kicker: 'Wybrane realizacje',
+			title: 'Nie robimy tylko stron.',
+			emphasis: 'Budujemy rzeczy, które działają.',
+			rotator: {
+				before: 'Projektujemy',
+				words: ['aplikacje', 'strony', 'sklepy', 'marki', 'produkty SaaS'],
+				after: ', które mają konkretny cel.'
+			},
+			lead: 'Od pierwszego szkicu po wdrożenie i dalszy rozwój. Zobacz, jak zamieniamy potrzeby biznesowe w działające produkty.',
+			cta: 'Zobacz case studies'
+		},
+		showcase: {
+			hyzo: 'SaaS / AI',
+			oddamButelki: 'Aplikacja mobilna',
+			ngxMetaPixel: 'Open source',
+			count: ({ count }) => `${plural(count, 'projekt', 'projekty', 'projektów')}\ni ciągle rośnie`
+		},
+		openProject: 'Poznaj projekt',
+		closeProject: 'Zwiń opis',
+		visitProject: 'Zobacz projekt online',
+		openWebsite: ({ title }) => `Otwórz stronę projektu ${title}`,
 		relatedAssets: 'Powiązane zasoby',
 		dates: {
-			label: ({ fromDate, toDate }) => `Od <b>${fromDate}</b> do <b>${toDate}</b>`,
-			now: 'Teraz'
+			range: ({ from, to }) => `${from} – ${to}`,
+			now: 'obecnie'
 		},
 		label: {
 			client: 'Projekt dla klienta',
 			inHouse: 'Projekt wewnętrzny',
-			openSource: 'Open Source',
+			openSource: 'Open source',
 			partner: 'Partner'
 		},
 		pagination: {
-			previous: 'Poprzednia',
-			next: 'Następna',
-			page: ({ current, total }) => `Strona <b>${current}</b> z <b>${total}</b>`
+			label: 'Paginacja realizacji',
+			previous: 'Poprzednia strona',
+			next: 'Następna strona',
+			page: ({ page }) => `Strona ${page}`,
+			of: 'z',
+			projects: ({ count }) => plural(count, 'realizacja', 'realizacje', 'realizacji')
+		},
+		cta: {
+			kicker: 'Twój projekt może być następny',
+			title: 'Masz pomysł? Nadajmy mu formę.',
+			button: 'Porozmawiajmy'
 		},
 		projects: {
 			oddamButelki: {
 				title: 'Oddam butelki',
+				tags: ['Aplikacja mobilna', 'Backend', 'Panel admina'],
 				shortDescription:
 					'Aplikacja mobilna na Androida i iOS, która łączy osoby chcące oddać butelki kaucyjne ze zbieraczami, wraz z backendem i panelem administratora dla właściciela platformy.',
 				description: [
@@ -288,6 +399,7 @@ export const plPL = {
 			},
 			creativink: {
 				title: 'CreativInk',
+				tags: ['Aplikacja webowa', 'AI', 'Społeczność'],
 				shortDescription:
 					'Aplikacja webowa, która zamienia nagrania sesji RPG w komiksy - od transkrypcji i przypisania wypowiedzi, przez sceny i scenariusz, po narysowane plansze z dymkami, gotowe do udostępnienia.',
 				description: [
@@ -298,6 +410,7 @@ export const plPL = {
 			},
 			rkwk: {
 				title: 'Wewnętrzny system ERP dla RK Wasserkraft GmbH',
+				tags: ['ERP', 'System wewnętrzny', 'Wielojęzyczność'],
 				shortDescription:
 					'Dedykowany system ERP dla berlińskiej firmy inżynieryjnej RK Wasserkraft GmbH, obejmujący zarządzanie pracownikami, śledzenie narzędzi i odzieży roboczej, koordynację projektów oraz zakwaterowanie pracowników.',
 				description: [
@@ -308,6 +421,7 @@ export const plPL = {
 			},
 			viviena: {
 				title: 'Viviena',
+				tags: ['Strona WWW', 'CMS', 'SEO'],
 				shortDescription:
 					'Strona wizytówka stowarzyszenia zajmującego się szeroko pojętą edukacją finansową dla młodych.',
 				description: [
@@ -318,6 +432,7 @@ export const plPL = {
 			},
 			atexprint: {
 				title: 'ATEX Print',
+				tags: ['Strona WWW', 'UX/UI', 'Lead generation'],
 				shortDescription:
 					'Strona stworzona na cel promocji firmy prowadzącej usługi druku sublimacyjnego oraz innych usług z dziedziny tekstyliów',
 				description: [
@@ -328,6 +443,7 @@ export const plPL = {
 			},
 			hyzo: {
 				title: 'Hyzo',
+				tags: ['SaaS', 'AI', 'Partnerstwo'],
 				shortDescription:
 					'Aplikacja SaaS do zarządzania projektami dla freelancerów i małych zespołów, w której AI zamienia maile od klientów, dokumenty i briefy w gotowe zadania.',
 				description: [
@@ -338,6 +454,7 @@ export const plPL = {
 			},
 			bezstresowo: {
 				title: 'Bezstresowo',
+				tags: ['E-commerce', 'Rezerwacje', 'SvelteKit'],
 				shortDescription:
 					'Strona internetowa dla psychoterapeutki Olesyi Haiduk. Serwis obejmuje moduł sprzedażowy, system rejestracji na terapię oraz funkcjonalność publikowania artykułów blogowych.',
 				description: [
@@ -348,6 +465,7 @@ export const plPL = {
 			},
 			powerivanchukova: {
 				title: 'Power Ivanchukova',
+				tags: ['Automatyzacje', 'Stripe', 'Wielojęzyczność'],
 				shortDescription:
 					'Strona dla Yevhenii Ivanchukovej, trenerki fitness, z lekkimi funkcjami sklepu i automatyzacjami',
 				mediaList: {
@@ -362,6 +480,7 @@ export const plPL = {
 			},
 			ngxMetaPixel: {
 				title: 'ngx-meta-pixel',
+				tags: ['Angular', 'TypeScript', 'Open source'],
 				shortDescription:
 					'Pakiet Angular stworzony, aby uprościć integrację Meta Pixel w projektach',
 				description: [
@@ -371,6 +490,7 @@ export const plPL = {
 			},
 			zuzannaLucinska: {
 				title: 'Zuzanna Lucińska',
+				tags: ['Strona WWW', 'Wizerunek', 'Responsywność'],
 				shortDescription:
 					'Strona internetowa Zuzanny Lucińskiej, notariusza, pełniąca rolę strony-wizytówki',
 				description: []
@@ -378,10 +498,30 @@ export const plPL = {
 		}
 	},
 	faq: {
-		title: 'Często zadawane pytania',
-		whyUsImage: {
-			src: '/faq/why-us_pl-PL.webp',
-			alt: 'Dlaczego my?'
+		hero: {
+			kicker: 'Pytania i odpowiedzi',
+			title: 'Wszystko jasne?',
+			emphasis: 'Za chwilę będzie.',
+			lead: 'Konkretnie i bez technicznego żargonu. Zebraliśmy odpowiedzi na pytania, które najczęściej pojawiają się przed rozpoczęciem współpracy.'
+		},
+		why: {
+			kicker: 'Dlaczego',
+			title: 'MMBS?',
+			lead: 'bo dobry produkt\nto coś więcej niż kod',
+			points: [
+				{ title: 'Kreatywnie', description: 'bez gotowców' },
+				{ title: 'Po ludzku', description: 'jasno i partnersko' },
+				{ title: 'Dobry kod', description: 'solidne podstawy' },
+				{ title: 'Z uważnością', description: 'na Twój biznes' }
+			]
+		},
+		title: 'Najczęstsze pytania',
+		counter: ({ count }) => `FAQ / ${count}`,
+		lead: 'Nie widzisz odpowiedzi, której szukasz? Napisz do nas - chętnie porozmawiamy o Twoim pomyśle.',
+		contact: {
+			kicker: 'Masz inne pytanie?',
+			title: 'Zapytaj. To nic nie kosztuje.',
+			button: 'Napisz do nas'
 		},
 		items: [
 			{

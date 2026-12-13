@@ -1,0 +1,133 @@
+<!-- @dsCard group="Forms" height=560 -->
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<title>FormField - preview</title>
+		<link rel="stylesheet" href="../bundle.css" />
+		<style>
+			/* Preview layout and the focus state drawn statically; the component is bundle.css. The
+			   column is the width the fields get inside the contact form at 1280px. */
+			body {
+				padding: 24px;
+			}
+
+			.form-fields {
+				max-width: 396px;
+			}
+
+			.ds-caption {
+				margin-bottom: 7px;
+				color: var(--color-muted);
+				font-size: 11px;
+				font-weight: 600;
+				line-height: 1.25;
+				text-transform: uppercase;
+			}
+
+			.form-field .is-focus {
+				padding-left: 7px;
+				border-bottom-color: var(--color-mmbs-red);
+			}
+
+			.form-field .is-focus[aria-invalid='true'] {
+				padding-bottom: 7px;
+				border-bottom-width: 4px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="form-fields">
+			<div>
+				<p class="ds-caption">Rest</p>
+				<div class="form-field">
+					<label for="contact-form-name"><b aria-hidden="true">01</b> Twoje imię</label>
+					<input
+						id="contact-form-name"
+						name="name"
+						type="text"
+						autocomplete="name"
+						required
+						placeholder="Jak się do Ciebie zwracać?"
+						aria-invalid="false"
+					/>
+				</div>
+			</div>
+			<div>
+				<p class="ds-caption">Filled</p>
+				<div class="form-field">
+					<label for="contact-form-companyName"><b aria-hidden="true">02</b> Nazwa firmy</label>
+					<input
+						id="contact-form-companyName"
+						name="companyName"
+						type="text"
+						autocomplete="organization"
+						required
+						placeholder="Firma lub marka"
+						value="Viviena"
+						aria-invalid="false"
+					/>
+				</div>
+			</div>
+
+			<div class="form-pair">
+				<div>
+					<p class="ds-caption">Invalid</p>
+					<div class="form-field">
+						<label for="contact-form-email"><b aria-hidden="true">03</b> Email</label>
+						<input
+							id="contact-form-email"
+							name="email"
+							type="email"
+							autocomplete="email"
+							required
+							placeholder="hello@firma.pl"
+							value="hello@firma"
+							aria-invalid="true"
+							aria-describedby="contact-form-email-error"
+						/>
+						<small id="contact-form-email-error" class="form-field-error"
+							>Wprowadź poprawny adres email.</small
+						>
+					</div>
+				</div>
+				<div>
+					<p class="ds-caption">Focus</p>
+					<div class="form-field">
+						<label for="contact-form-phone"><b aria-hidden="true">04</b> Telefon</label>
+						<input
+							id="contact-form-phone"
+							class="is-focus"
+							name="phone"
+							type="tel"
+							autocomplete="tel"
+							required
+							placeholder="+48 000 000 000"
+							aria-invalid="false"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div>
+				<p class="ds-caption">Focus + invalid</p>
+				<div class="form-field">
+					<label for="contact-form-message"><b aria-hidden="true">05</b> Twój pomysł</label>
+					<textarea
+						id="contact-form-message"
+						class="is-focus"
+						name="message"
+						rows="4"
+						required
+						placeholder="Co chcesz stworzyć?"
+						aria-invalid="true"
+						aria-describedby="contact-form-message-error"
+					></textarea>
+					<small id="contact-form-message-error" class="form-field-error"
+						>Wiadomość jest wymagana.</small
+					>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,177 @@
+<!-- @dsCard group="Cards" height=484 -->
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<title>PortfolioEntry - preview</title>
+		<link rel="stylesheet" href="../bundle.css" />
+		<style>
+			/* Preview layout and the image placeholder; the component is bundle.css. In the site the
+			   image is an <img class="media-image" alt=""> holding the project's og:image. */
+			body {
+				padding: 24px 0 33px;
+			}
+
+			.ph-paper {
+				fill: var(--color-paper);
+			}
+
+			.ph-tint {
+				fill: var(--color-blue-08);
+			}
+
+			.ph-window {
+				fill: var(--color-paper);
+				stroke: var(--color-blue-35);
+				stroke-width: 2;
+				vector-effect: non-scaling-stroke;
+			}
+
+			.ph-line {
+				fill: none;
+				stroke: var(--color-blue-35);
+				stroke-width: 2;
+				stroke-linecap: round;
+				vector-effect: non-scaling-stroke;
+			}
+
+			.ph-dot {
+				fill: var(--color-blue-35);
+			}
+
+			.ph-dot-red {
+				fill: var(--color-red-65);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="section">
+			<article id="oddamButelki" class="portfolio-entry">
+				<div class="portfolio-entry-media">
+					<svg
+						class="portfolio-entry-image"
+						viewBox="0 0 1200 630"
+						preserveAspectRatio="xMidYMid slice"
+						aria-hidden="true"
+					>
+						<rect class="ph-paper" width="1200" height="630" />
+						<rect class="ph-tint" width="1200" height="630" />
+						<g transform="translate(440 195)">
+							<rect class="ph-window" width="320" height="240" rx="14" />
+							<path class="ph-line" d="M0 54H320" />
+							<circle class="ph-dot ph-dot-red" cx="32" cy="27" r="6" />
+							<circle class="ph-dot" cx="54" cy="27" r="6" />
+							<circle class="ph-dot" cx="76" cy="27" r="6" />
+							<path class="ph-line" d="M40 104H220M40 144H272M40 184H172" />
+						</g>
+					</svg>
+					<span class="portfolio-entry-index">01</span>
+					<a
+						class="portfolio-entry-website"
+						href="https://oddambutelki.pl/"
+						target="_blank"
+						rel="external noopener noreferrer"
+						aria-label="Otwórz stronę projektu Oddam butelki"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M15.5 10 13 7.5 15.5 5" />
+							<path
+								d="M15.861 14A14.5 14.5 0 0 1 12 22a14.48 14.48 0 0 1 0-20 10 10 0 1 0 9.888 11.5"
+							/>
+							<path d="M19.5 5 22 7.5 19.5 10" />
+							<path d="M2 12h8.5" />
+						</svg>
+					</a>
+				</div>
+
+				<div class="portfolio-entry-copy">
+					<p class="portfolio-entry-meta">
+						<span>2026 – obecnie</span>
+						<i aria-hidden="true"></i>
+						<span>Projekt dla klienta</span>
+					</p>
+
+					<h2>Oddam butelki</h2>
+					<p class="portfolio-entry-summary">
+						Aplikacja mobilna na Androida i iOS, która łączy osoby chcące oddać butelki kaucyjne ze
+						zbieraczami, wraz z backendem i panelem administratora dla właściciela platformy.
+					</p>
+
+					<ul class="portfolio-entry-tags">
+						<li>Aplikacja mobilna</li>
+						<li>Backend</li>
+						<li>Panel admina</li>
+					</ul>
+
+					<button
+						type="button"
+						class="portfolio-entry-toggle"
+						aria-expanded="false"
+						aria-controls="oddamButelki-details"
+					>
+						Poznaj projekt
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M12 5v14" />
+							<path d="m19 12-7 7-7-7" />
+						</svg>
+					</button>
+
+					<div id="oddamButelki-details" class="portfolio-entry-details" inert>
+						<div>
+							<p>
+								Oddam butelki to platforma, która łączy dwie grupy użytkowników: oddających, czyli
+								osoby chcące oddać butelki i puszki kaucyjne, oraz zbieraczy, którzy je odbierają.
+							</p>
+							<a
+								class="portfolio-entry-visit"
+								href="https://oddambutelki.pl/"
+								target="_blank"
+								rel="external noopener noreferrer"
+							>
+								Zobacz projekt online
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M15 3h6v6" />
+									<path d="M10 14 21 3" />
+									<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+								</svg>
+							</a>
+						</div>
+					</div>
+				</div>
+			</article>
+		</div>
+	</body>
+</html>

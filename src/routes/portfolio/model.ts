@@ -10,26 +10,14 @@ export enum Label {
 
 export type PortfolioKey = keyof TranslationDictionary['portfolio']['projects'];
 
-export const LABEL_TO_PROPERTY_MAP: Record<
+export const LABEL_TRANSLATION_KEYS: Record<
 	Label,
-	{ key: keyof TranslationDictionary['portfolio']['label']; backgroundClass: string }
+	keyof TranslationDictionary['portfolio']['label']
 > = {
-	[Label.CLIENT]: {
-		key: 'client',
-		backgroundClass: 'bg-green-600'
-	},
-	[Label.IN_HOUSE]: {
-		key: 'inHouse',
-		backgroundClass: 'bg-amber-500'
-	},
-	[Label.OPEN_SOURCE]: {
-		key: 'openSource',
-		backgroundClass: 'bg-purple-600'
-	},
-	[Label.PARTNER]: {
-		key: 'partner',
-		backgroundClass: 'bg-sky-600'
-	}
+	[Label.CLIENT]: 'client',
+	[Label.IN_HOUSE]: 'inHouse',
+	[Label.OPEN_SOURCE]: 'openSource',
+	[Label.PARTNER]: 'partner'
 };
 
 export type MediaItem = {
@@ -46,12 +34,16 @@ export type PortfolioItem = {
 	priority: number;
 	mediaList: MediaItem[];
 	ogImageReplacement?: string;
+	imagePosition?: string;
 };
 
 const HOME_PORTFOLIO_LIMIT = 5;
 
-export const MISSING_IMAGE_URL =
-	'https://placehold.co/1600x900?font=roboto&text=No%20Image%20Found';
+export const PAGE_SIZE = 4;
+
+export const ROTATOR_INTERVAL_MS = 2100;
+
+const SHOWCASE_KEYS = ['hyzo', 'oddamButelki', 'ngxMetaPixel'] as const satisfies PortfolioKey[];
 
 const portfolioListBase: PortfolioItem[] = [
 	{
@@ -71,7 +63,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: 'now',
 		startDate: new Date(2026, 7, 4),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'left center'
 	},
 	{
 		url: 'https://www.viviena.pl/',
@@ -80,7 +73,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: new Date(2026, 7, 3),
 		startDate: new Date(2026, 4, 1),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'left center'
 	},
 	{
 		url: 'https://www.atexprint.pl/',
@@ -89,7 +83,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: new Date(2026, 4, 1),
 		startDate: new Date(2026, 1, 15),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'center top'
 	},
 	{
 		url: 'https://hyzo.io/',
@@ -108,7 +103,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: new Date(2026, 2, 21),
 		startDate: new Date(2025, 11, 1),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'left center'
 	},
 	{
 		url: 'https://powerivanchukova.com',
@@ -166,6 +162,17 @@ export function getHomePortfolioItems(): PortfolioItem[] {
 
 export function getScrapedOgImageUrls(): string[] {
 	return portfolioListBase.filter((item) => !item.ogImageReplacement).map((item) => item.url);
+}
+
+export function getShowcaseItems(): {
+	key: (typeof SHOWCASE_KEYS)[number];
+	item: PortfolioItem;
+}[] {
+	return SHOWCASE_KEYS.flatMap((key) => {
+		const item = portfolioListBase.find((entry) => entry.key === key);
+
+		return item ? [{ key, item }] : [];
+	});
 }
 
 export type PortfolioList = ReturnType<typeof getCompletePortfolioItems>;

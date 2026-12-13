@@ -1,0 +1,136 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>MMBS Studio - cover</title>
+		<link rel="stylesheet" href="../bundle.css" />
+		<style>
+			.cover {
+				position: relative;
+				width: 960px;
+				height: 320px;
+				overflow: hidden;
+				background: var(--color-paper);
+			}
+
+			.cover-art {
+				position: absolute;
+				top: 0;
+				left: 480px;
+				width: 480px;
+				height: 320px;
+			}
+
+			.cover-text {
+				position: absolute;
+				bottom: var(--space-panel-x);
+				left: var(--space-panel-x);
+				max-width: 440px;
+			}
+
+			.cover-name {
+				color: var(--color-mmbs-blue);
+				font-family: var(--font-unbounded);
+				font-size: 104px;
+				font-weight: 400;
+				line-height: 0.95;
+			}
+
+			.cover-tagline {
+				margin-top: var(--space-list);
+				color: var(--color-muted);
+				font-family: var(--font-rethink);
+				font-size: 14px;
+				line-height: 1.4;
+			}
+
+			.blue {
+				fill: var(--color-mmbs-blue);
+			}
+
+			.red {
+				fill: var(--color-mmbs-red);
+			}
+
+			.tint {
+				fill: var(--color-blue-08);
+			}
+
+			.dot {
+				fill: var(--color-blue-20);
+			}
+
+			.slab {
+				rx: var(--radius-og-card);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="cover">
+			<!--
+				blocks: color-mmbs-blue slab 252x280 (9x10 space-card); its color-mmbs-red copy at the shadow-og-card offset (16px 18px); a color-mmbs-red disc 56 (2 space-card) on a color-mmbs-blue copy at the shadow-badge offset (5px 6px); a color-blue-08 field 224x112 (8x4 space-card).
+				arrangement: one tall slab with a satellite badge, bleeding off the top and tilted -3deg like the hero's illustration cards; the red block is the hard, unblurred second print pass behind the Open Graph card and every focal panel.
+				pattern: a dot grid, the paper the brand draws on (the home hero's dot grid, src/routes/+page.svelte:195), set at the space-card pitch with r 1.8 dots: 44 dots in color-blue-20 beside and behind the slab.
+				scales: pitch, block sides and the text inset are space-card (28px) multiples and space-panel-x (42px); slab corners radius-og-card (16px); the disc is radius-round; offsets are shadow-og-card and shadow-badge.
+			-->
+			<svg class="cover-art" viewBox="0 0 480 320" aria-hidden="true">
+				<rect class="tint" x="256" y="208" width="224" height="112" />
+				<circle class="dot" cx="384" cy="24" r="1.8" />
+				<circle class="dot" cx="412" cy="24" r="1.8" />
+				<circle class="dot" cx="440" cy="24" r="1.8" />
+				<circle class="dot" cx="468" cy="24" r="1.8" />
+				<circle class="dot" cx="384" cy="52" r="1.8" />
+				<circle class="dot" cx="412" cy="52" r="1.8" />
+				<circle class="dot" cx="440" cy="52" r="1.8" />
+				<circle class="dot" cx="468" cy="52" r="1.8" />
+				<circle class="dot" cx="384" cy="80" r="1.8" />
+				<circle class="dot" cx="412" cy="80" r="1.8" />
+				<circle class="dot" cx="440" cy="80" r="1.8" />
+				<circle class="dot" cx="468" cy="80" r="1.8" />
+				<circle class="dot" cx="384" cy="108" r="1.8" />
+				<circle class="dot" cx="412" cy="108" r="1.8" />
+				<circle class="dot" cx="440" cy="108" r="1.8" />
+				<circle class="dot" cx="468" cy="108" r="1.8" />
+				<circle class="dot" cx="384" cy="136" r="1.8" />
+				<circle class="dot" cx="412" cy="136" r="1.8" />
+				<circle class="dot" cx="440" cy="136" r="1.8" />
+				<circle class="dot" cx="468" cy="136" r="1.8" />
+				<circle class="dot" cx="384" cy="164" r="1.8" />
+				<circle class="dot" cx="412" cy="164" r="1.8" />
+				<circle class="dot" cx="440" cy="164" r="1.8" />
+				<circle class="dot" cx="468" cy="164" r="1.8" />
+				<circle class="dot" cx="384" cy="192" r="1.8" />
+				<circle class="dot" cx="412" cy="192" r="1.8" />
+				<circle class="dot" cx="440" cy="192" r="1.8" />
+				<circle class="dot" cx="468" cy="192" r="1.8" />
+				<circle class="dot" cx="384" cy="220" r="1.8" />
+				<circle class="dot" cx="412" cy="220" r="1.8" />
+				<circle class="dot" cx="440" cy="220" r="1.8" />
+				<circle class="dot" cx="468" cy="220" r="1.8" />
+				<circle class="dot" cx="384" cy="248" r="1.8" />
+				<circle class="dot" cx="412" cy="248" r="1.8" />
+				<circle class="dot" cx="440" cy="248" r="1.8" />
+				<circle class="dot" cx="468" cy="248" r="1.8" />
+				<circle class="dot" cx="384" cy="276" r="1.8" />
+				<circle class="dot" cx="412" cy="276" r="1.8" />
+				<circle class="dot" cx="440" cy="276" r="1.8" />
+				<circle class="dot" cx="468" cy="276" r="1.8" />
+				<circle class="dot" cx="384" cy="304" r="1.8" />
+				<circle class="dot" cx="412" cy="304" r="1.8" />
+				<circle class="dot" cx="440" cy="304" r="1.8" />
+				<circle class="dot" cx="468" cy="304" r="1.8" />
+				<g transform="rotate(-3 222 112)">
+					<rect class="red slab" x="112" y="-10" width="252" height="280" />
+					<rect class="blue slab" x="96" y="-28" width="252" height="280" />
+				</g>
+				<circle class="blue" cx="89" cy="242" r="28" />
+				<circle class="red" cx="84" cy="236" r="28" />
+			</svg>
+			<div class="cover-text">
+				<p class="cover-name">MMBS Studio</p>
+				<p class="cover-tagline">From the first sketch to a working product.</p>
+			</div>
+		</div>
+	</body>
+</html>
