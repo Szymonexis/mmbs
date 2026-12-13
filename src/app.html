@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/favicon.svg" />
@@ -10,35 +10,48 @@
 
 		<meta
 			name="keywords"
-			content="software development, web development, app development, seo, online store"
+			content="software house, web applications, mobile applications, websites, online stores, e-commerce, SEO, SEM, UI/UX design, visual identity, logo design, Łódź, aplikacje webowe, aplikacje mobilne, strony internetowe, sklepy internetowe, pozycjonowanie, projektowanie UI/UX, identyfikacja wizualna, projektowanie logo"
 		/>
 
-		<!-- Font awesome icons -->
-		<script defer src="%sveltekit.assets%/fontawesome/fontawesome.min.js"></script>
-		<script defer src="%sveltekit.assets%/fontawesome/all.min.js"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&family=Unbounded:wght@400..500&display=swap"
+		/>
 
 		<script src="https://www.google.com/recaptcha/enterprise.js?render=6LfgcIEsAAAAAF6wXo-X-V91wjmywtO3aUJLYS3c"></script>
 
-		<style>
-			@import url('https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&family=Unbounded:wght@200..900&display=swap');
-		</style>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Organization",
+				"name": "MMBS Studio",
+				"url": "https://www.mmbs.pl",
+				"logo": "https://www.mmbs.pl/mmbs-logo.webp",
+				"email": "contact@mmbs.pl",
+				"address": {
+					"@type": "PostalAddress",
+					"streetAddress": "al. Adama Mickiewicza 4 m. 5",
+					"postalCode": "90-050",
+					"addressLocality": "Łódź",
+					"addressCountry": "PL"
+				},
+				"sameAs": [
+					"https://github.com/MMBS-Studio",
+					"https://www.instagram.com/mmbs_studio/",
+					"https://www.linkedin.com/company/mmbs-studio",
+					"https://www.trustpilot.com/review/mmbs.pl",
+					"https://www.facebook.com/profile.php?id=61579865160584"
+				],
+				"description": "MMBS Studio designs, codes and launches apps, online stores and websites - from the first sketch to a working product."
+			}
+		</script>
 
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#fcfdf7" />
 		%sveltekit.head%
 	</head>
-
-	<script type="application/ld+json">
-		{
-			"@context": "https://schema.org",
-			"@type": "Organization",
-			"name": "MMBS Studio",
-			"url": "https://www.mmbs.pl",
-			"logo": "https://www.mmbs.pl/mmbs-logo.webp",
-			"sameAs": ["https://www.linkedin.com/company/mmbs-studio", "https://github.com/MMBS-Studio"],
-			"description": "MMBS offers professional software development, custom web solutions, and IT consulting."
-		}
-	</script>
 
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
