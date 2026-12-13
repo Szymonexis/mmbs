@@ -10,26 +10,14 @@ export enum Label {
 
 export type PortfolioKey = keyof TranslationDictionary['portfolio']['projects'];
 
-export const LABEL_TO_PROPERTY_MAP: Record<
+export const LABEL_TRANSLATION_KEYS: Record<
 	Label,
-	{ key: keyof TranslationDictionary['portfolio']['label']; backgroundClass: string }
+	keyof TranslationDictionary['portfolio']['label']
 > = {
-	[Label.CLIENT]: {
-		key: 'client',
-		backgroundClass: 'bg-green-600'
-	},
-	[Label.IN_HOUSE]: {
-		key: 'inHouse',
-		backgroundClass: 'bg-amber-500'
-	},
-	[Label.OPEN_SOURCE]: {
-		key: 'openSource',
-		backgroundClass: 'bg-purple-600'
-	},
-	[Label.PARTNER]: {
-		key: 'partner',
-		backgroundClass: 'bg-sky-600'
-	}
+	[Label.CLIENT]: 'client',
+	[Label.IN_HOUSE]: 'inHouse',
+	[Label.OPEN_SOURCE]: 'openSource',
+	[Label.PARTNER]: 'partner'
 };
 
 export type MediaItem = {
@@ -49,6 +37,12 @@ export type PortfolioItem = {
 };
 
 const HOME_PORTFOLIO_LIMIT = 5;
+
+export const PAGE_SIZE = 4;
+
+export const ROTATOR_INTERVAL_MS = 2100;
+
+const SHOWCASE_KEYS = ['hyzo', 'oddamButelki', 'ngxMetaPixel'] as const satisfies PortfolioKey[];
 
 export const MISSING_IMAGE_URL =
 	'https://placehold.co/1600x900?font=roboto&text=No%20Image%20Found';
@@ -166,6 +160,17 @@ export function getHomePortfolioItems(): PortfolioItem[] {
 
 export function getScrapedOgImageUrls(): string[] {
 	return portfolioListBase.filter((item) => !item.ogImageReplacement).map((item) => item.url);
+}
+
+export function getShowcaseItems(): {
+	key: (typeof SHOWCASE_KEYS)[number];
+	item: PortfolioItem;
+}[] {
+	return SHOWCASE_KEYS.flatMap((key) => {
+		const item = portfolioListBase.find((entry) => entry.key === key);
+
+		return item ? [{ key, item }] : [];
+	});
 }
 
 export type PortfolioList = ReturnType<typeof getCompletePortfolioItems>;

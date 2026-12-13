@@ -1,47 +1,52 @@
 <script lang="ts">
+	import { ArrowDown } from '@lucide/svelte';
+	import { page } from '$app/state';
+	import { t } from '$i18n';
+	import { CtaPanel, PageMeta } from '$lib';
+	import { RotatingIndex } from '$shared/rotating-index.svelte';
+	import { tick, untrack } from 'svelte';
 	import {
 		getCompletePortfolioItems,
-		LABEL_TO_PROPERTY_MAP,
-		type PortfolioItem,
+		PAGE_SIZE,
+		ROTATOR_INTERVAL_MS,
 		type PortfolioKey
 	} from './model';
-	import ProjectImage from './ProjectImage.svelte';
-	import { currentLocale, t } from '$i18n';
-	import { PageMeta } from '$lib';
-	import { onMount, tick } from 'svelte';
-	import { slide } from 'svelte/transition';
-	import { quintOut } from 'svelte/easing';
+	import PortfolioEntry from './PortfolioEntry.svelte';
+	import PortfolioPagination from './PortfolioPagination.svelte';
+	import PortfolioShowcase from './PortfolioShowcase.svelte';
 
-	const PAGE_SIZE = 10;
-	const IMAGE_CLASS =
-		'aspect-video rounded-xl bg-gray-200 object-cover max-[52rem]:min-h-60 min-[52rem]:h-60';
+	const CASES_ID = 'portfolio-cases';
 
-	let portfolioList = $state<PortfolioItem[]>(getCompletePortfolioItems());
-	let openedKey: PortfolioKey | null = $state(null);
-	let currentPage = $state(1);
-
-	// mediaList exists only on some projects, hence the cast.
-	function getMediaLabel(key: PortfolioKey, label: string): string {
-		const project = $t.portfolio.projects[key] as { mediaList?: Record<string, string> };
-		return project.mediaList?.[label] ?? label;
-	}
-
-	let totalPages = $derived(Math.ceil(portfolioList.length / PAGE_SIZE));
-	let pagedList = $derived(
-		portfolioList.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+	const portfolioList = getCompletePortfolioItems();
+	const rotator = new RotatingIndex(
+		() => $t.portfolio.hero.rotator.words.length,
+		ROTATOR_INTERVAL_MS
 	);
 
-	function onOpenFullDescription(key: PortfolioKey) {
+	let currentPage = $state(1);
+	let openedKey = $state<PortfolioKey | null>(null);
+
+	const hero = $derived($t.portfolio.hero);
+	const rotatorWord = $derived(hero.rotator.words[rotator.current]);
+	const firstIndex = $derived((currentPage - 1) * PAGE_SIZE);
+
+	function toggleProject(key: PortfolioKey) {
 		openedKey = openedKey === key ? null : key;
 	}
 
-	function goToPage(page: number) {
-		currentPage = page;
+	async function goToPage(pageNumber: number) {
+		currentPage = pageNumber;
 		openedKey = null;
+
+		await tick();
+		const cases = document.getElementById(CASES_ID);
+
+		cases?.focus({ preventScroll: true });
+		cases?.scrollIntoView();
 	}
 
-	async function openLinkedProject() {
-		const linkedIndex = portfolioList.findIndex(({ key }) => key === location.hash.slice(1));
+	async function openLinkedProject(hash: string) {
+		const linkedIndex = portfolioList.findIndex(({ key }) => key === hash.slice(1));
 
 		if (linkedIndex === -1) {
 			return;
@@ -56,142 +61,122 @@
 		document.getElementById(key)?.scrollIntoView();
 	}
 
-	onMount(openLinkedProject);
+	$effect(() => {
+		const { hash } = page.url;
+
+		untrack(() => openLinkedProject(hash));
+	});
 </script>
 
 <PageMeta page="portfolio" />
 
-<div class="my-6">
-	<h1 class="sr-only">{$t.header.portfolio}</h1>
+<section class="hero section">
+	<div>
+		<p class="eyebrow">{hero.kicker}</p>
+		<h1 class="display-title">{hero.title}<br /><em>{hero.emphasis}</em></h1>
+		<p class="rotator">
+			{hero.rotator.before}
+			{#key rotator.current}<span>{rotatorWord}</span>{/key}{hero.rotator.after}
+		</p>
+		<p class="lead">{hero.lead}</p>
+		<a class="button-outline" href="#{CASES_ID}">
+			{hero.cta}
+			<ArrowDown aria-hidden="true" />
+		</a>
+	</div>
 
-	{#each pagedList as portfolioItem, index (portfolioItem.key)}
-		{@const project = $t.portfolio.projects[portfolioItem.key]}
-		<div
-			id={portfolioItem.key}
-			class="flex scroll-mt-30 items-start gap-6 max-[52rem]:flex-col"
-			class:flex-row={index % 2 === 0}
-			class:flex-row-reverse={index % 2 === 1}
-		>
-			<ProjectImage item={portfolioItem} class={IMAGE_CLASS} />
+	<PortfolioShowcase count={portfolioList.length} />
+</section>
 
-			<div class="flex-auto">
-				<h2 class="unbounded mb-4 text-4xl text-blue-800">
-					{project.title}
-				</h2>
-
-				<div class="mb-4">
-					{project.shortDescription}
-				</div>
-
-				<div class="mb-2 decoration-blue-800 decoration-1 hover:underline">
-					<i class="fa-solid fa-link text-blue-800"></i>
-					<a
-						class="font-bold text-blue-800"
-						href={portfolioItem.url}
-						target="_blank"
-						rel="external"
-					>
-						{portfolioItem.url}
-					</a>
-				</div>
-
-				<div class="mb-2">
-					<i class="fa-regular fa-calendar"></i>
-					<span>
-						{@html $t.portfolio.dates.label({
-							fromDate: portfolioItem.startDate.toLocaleDateString($currentLocale, {
-								month: 'numeric',
-								year: 'numeric'
-							}),
-							toDate:
-								portfolioItem.endDate === 'now'
-									? $t.portfolio.dates.now
-									: portfolioItem.endDate.toLocaleDateString($currentLocale, {
-											month: 'numeric',
-											year: 'numeric'
-										})
-						})}
-					</span>
-				</div>
-
-				<div class="flex flex-wrap gap-2">
-					{#each portfolioItem.labels as label, labelIndex (labelIndex)}
-						<span
-							class={`rounded-full px-3 py-1 text-sm text-white ${LABEL_TO_PROPERTY_MAP[label].backgroundClass}`}
-						>
-							{$t.portfolio.label[LABEL_TO_PROPERTY_MAP[label].key]}
-						</span>
-					{/each}
-				</div>
-
-				{#if project.description.length > 0}
-					<button
-						class="mt-4 cursor-pointer rounded-md bg-blue-800 px-4 py-2 text-center font-bold text-white"
-						onclick={() => onOpenFullDescription(portfolioItem.key)}
-					>
-						{openedKey === portfolioItem.key ? $t.portfolio.readLess : $t.portfolio.readMore}
-					</button>
-				{/if}
-			</div>
-		</div>
-
-		{#if openedKey === portfolioItem.key}
-			<div class="mt-4" transition:slide={{ duration: 500, easing: quintOut }}>
-				<div class="flex flex-col gap-4 rounded-lg border-2 border-blue-800 p-4">
-					{#each project.description as part, partIndex (partIndex)}
-						<p>{part}</p>
-					{/each}
-
-					{#if portfolioItem.mediaList.length > 0}
-						<span class="text-lg font-bold text-blue-800">
-							{$t.portfolio.relatedAssets}:
-						</span>
-
-						{#each portfolioItem.mediaList as { url, label }, mediaIndex (mediaIndex)}
-							<span class="decoration-black decoration-2 hover:underline">
-								<i class="fa-solid fa-link"></i>
-								<a href={url} target="_blank" rel="external"
-									>{getMediaLabel(portfolioItem.key, label)}</a
-								>
-							</span>
-						{/each}
-					{/if}
-				</div>
-			</div>
-		{/if}
-
-		{#if index < pagedList.length - 1}
-			<div class="h-12"></div>
-		{/if}
+<section id={CASES_ID} class="cases section" tabindex="-1">
+	{#each portfolioList as item, index (item.key)}
+		<PortfolioEntry
+			{item}
+			{index}
+			open={openedKey === item.key}
+			hidden={index < firstIndex || index >= firstIndex + PAGE_SIZE}
+			onToggle={() => toggleProject(item.key)}
+		/>
 	{/each}
+</section>
 
-	{#if totalPages > 1}
-		<div class="mt-12 flex items-center justify-center gap-4">
-			<button
-				class="cursor-pointer rounded-md px-4 py-2 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-				class:bg-blue-800={currentPage > 1}
-				class:text-white={currentPage > 1}
-				class:bg-gray-200={currentPage <= 1}
-				disabled={currentPage <= 1}
-				onclick={() => goToPage(currentPage - 1)}
-			>
-				{$t.portfolio.pagination.previous}
-			</button>
+{#if portfolioList.length > PAGE_SIZE}
+	<PortfolioPagination {currentPage} totalItems={portfolioList.length} onPageChange={goToPage} />
+{/if}
 
-			<span class="text-sm">
-				{@html $t.portfolio.pagination.page({ current: currentPage, total: totalPages })}
-			</span>
+<CtaPanel copy={$t.portfolio.cta} />
 
-			<button
-				class="cursor-pointer rounded-md px-4 py-2 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-				class:bg-blue-800={currentPage < totalPages}
-				class:text-white={currentPage < totalPages}
-				class:bg-gray-200={currentPage >= totalPages}
-				disabled={currentPage >= totalPages}
-				onclick={() => goToPage(currentPage + 1)}
-			>
-				{$t.portfolio.pagination.next}
-			</button>
-		</div>
-	{/if}
-</div>
+<style>
+	.hero {
+		display: grid;
+		min-height: 680px;
+		grid-template-columns: 1.08fr 0.92fr;
+		align-items: center;
+		gap: 70px;
+		padding: 60px 55px 105px;
+	}
+
+	.rotator {
+		max-width: 620px;
+		margin-top: 30px;
+		color: var(--color-mmbs-blue);
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	.rotator span {
+		display: inline-block;
+		color: var(--color-mmbs-red);
+		animation: wordSwap 0.55s both;
+	}
+
+	.lead {
+		max-width: 600px;
+		margin: 14px 0 27px;
+		font-size: 16px;
+		line-height: 1.55;
+	}
+
+	.cases {
+		display: flex;
+		flex-direction: column;
+		gap: 70px;
+		padding-top: 55px;
+		padding-bottom: 120px;
+	}
+
+	.cases:focus {
+		outline: none;
+	}
+
+	@media (max-width: 1150px) {
+		.rotator {
+			min-height: 3em;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.hero {
+			grid-template-columns: 1fr;
+			padding-top: 55px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.hero {
+			gap: 30px;
+			padding: 48px 0 100px;
+		}
+
+		.hero h1 {
+			font-size: 37px;
+		}
+
+		.cases {
+			gap: 45px;
+			padding-top: 45px;
+			padding-bottom: 80px;
+		}
+	}
+</style>
