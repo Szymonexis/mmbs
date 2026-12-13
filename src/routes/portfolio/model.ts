@@ -34,6 +34,7 @@ export type PortfolioItem = {
 	priority: number;
 	mediaList: MediaItem[];
 	ogImageReplacement?: string;
+	imagePosition?: string;
 };
 
 const HOME_PORTFOLIO_LIMIT = 5;
@@ -43,9 +44,6 @@ export const PAGE_SIZE = 4;
 export const ROTATOR_INTERVAL_MS = 2100;
 
 const SHOWCASE_KEYS = ['hyzo', 'oddamButelki', 'ngxMetaPixel'] as const satisfies PortfolioKey[];
-
-export const MISSING_IMAGE_URL =
-	'https://placehold.co/1600x900?font=roboto&text=No%20Image%20Found';
 
 const portfolioListBase: PortfolioItem[] = [
 	{
@@ -65,7 +63,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: 'now',
 		startDate: new Date(2026, 7, 4),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'left center'
 	},
 	{
 		url: 'https://www.viviena.pl/',
@@ -74,7 +73,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: new Date(2026, 7, 3),
 		startDate: new Date(2026, 4, 1),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'left center'
 	},
 	{
 		url: 'https://www.atexprint.pl/',
@@ -83,7 +83,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: new Date(2026, 4, 1),
 		startDate: new Date(2026, 1, 15),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'center top'
 	},
 	{
 		url: 'https://hyzo.io/',
@@ -102,7 +103,8 @@ const portfolioListBase: PortfolioItem[] = [
 		endDate: new Date(2026, 2, 21),
 		startDate: new Date(2025, 11, 1),
 		priority: 0,
-		mediaList: []
+		mediaList: [],
+		imagePosition: 'left center'
 	},
 	{
 		url: 'https://powerivanchukova.com',

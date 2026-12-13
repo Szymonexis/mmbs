@@ -74,6 +74,10 @@
 		object-fit: cover;
 	}
 
+	.card :global(.showcase-image.animate-pulse) {
+		background: #e6e7df;
+	}
+
 	.card b,
 	.card span {
 		position: absolute;

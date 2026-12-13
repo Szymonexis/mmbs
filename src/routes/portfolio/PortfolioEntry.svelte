@@ -46,7 +46,7 @@
 
 <article id={item.key} class={['entry', index % 2 === 1 && 'reverse']} {hidden}>
 	<div class="media">
-		<ProjectImage {item} class="media-image" />
+		<ProjectImage {item} {index} class="media-image" />
 		<span class="index">{padNumber(index + 1)}</span>
 		<a
 			class="website"
@@ -175,6 +175,7 @@
 
 	.media {
 		position: relative;
+		box-sizing: content-box;
 		min-height: 360px;
 		overflow: hidden;
 		border: 2px solid var(--color-mmbs-blue);
@@ -183,10 +184,11 @@
 	}
 
 	.media :global(.media-image) {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
 		height: 100%;
-		min-height: 360px;
 		background: #e6e7df;
 		object-fit: cover;
 		transition: transform 0.5s ease;
@@ -395,8 +397,7 @@
 			padding: 16px;
 		}
 
-		.media,
-		.media :global(.media-image) {
+		.media {
 			min-height: 260px;
 		}
 	}

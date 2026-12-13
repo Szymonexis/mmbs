@@ -117,13 +117,16 @@ with the code.
   page). Every entry is rendered on every page and the ones outside the current page get
   `hidden`, so the prerendered HTML carries all items and every deep-link id (the
   prerenderer fails the build on a `/portfolio#<key>` link without a matching id). Each
-  item carries only structural data (url, dates, labels, priority, media urls); its
+  item carries only structural data (url, dates, labels, priority, media urls, image position); its
   visible text lives in the dictionary under `$t.portfolio.projects[item.key]`.
   - **Preview images** are rendered by `ProjectImage.svelte` (shared with the home page):
     either a static `ogImageReplacement` asset or the site's Open Graph image, resolved by
     the `getOgImage` remote query (`portfolio.remote.ts`) awaited in the template inside a
     `<svelte:boundary>` with a skeleton `pending` snippet. A site without an `og:image`
-    needs an `ogImageReplacement`.
+    needs an `ogImageReplacement`. When the lookup fails or the image does not load,
+    `ProjectImage` draws the project poster: a dotted ground plus, in a slot at least 260 px
+    high, the name, the first tag and (in portfolio entries) `MMBS / NN`. An item's optional
+    `imagePosition` sets `object-position` for pictures whose subject sits off-centre.
   - **OG image cache** (`og-image.server.ts`): scrape results are kept in the Vercel
     Runtime Cache for 48 h, so visitors do not trigger a scrape. A daily Vercel cron
     (`vercel.json`) calls `/portfolio/refresh-og-images`, which re-scrapes every item
