@@ -1,45 +1,120 @@
 <script lang="ts">
 	import { t } from '$i18n';
-	import { TechnologiesCarousel } from '$lib';
+	import TechnologiesCarousel from '../TechnologiesCarousel/TechnologiesCarousel.svelte';
 	import { SOCIAL_MEDIA_LINKS } from './model';
 </script>
 
-<div class="m-auto my-6 max-w-7xl">
+<footer>
 	<TechnologiesCarousel />
-</div>
 
-<div class="bg-blue-800">
-	<div
-		class="m-auto flex h-full min-h-24 max-w-7xl items-center justify-center gap-6 p-6 text-white max-sm:flex-wrap"
-	>
-		<img
-			class="h-12 object-contain brightness-[100] saturate-0 max-sm:hidden"
-			src="/mmbs-logo.webp"
-			alt="MMBS Logo"
-			loading="lazy"
-			fetchpriority="low"
-		/>
+	<div class="footer">
+		<img class="logo" src="/mmbs-logo.webp" alt="" width="120" height="62" loading="lazy" />
 
-		<div class="flex flex-col justify-center text-nowrap">
-			<span class="text-xs">{$t.footer.mmbsBrandInfo}</span>
-			<span class="text-xs">{$t.footer.innovioName}</span>
-			<span class="text-xs">{$t.footer.nip}</span>
-		</div>
+		<p class="company">
+			{$t.footer.mmbsBrandInfo}<br />
+			{$t.footer.innovioName}<br />
+			{$t.footer.nip}
+		</p>
 
-		<div class="flex flex-col justify-center text-nowrap">
-			<span class="text-xs">{$t.footer.regon}</span>
-			<span class="text-xs">{$t.footer.addressLine1}</span>
-			<span class="text-xs">{$t.footer.addressLine2}</span>
-		</div>
+		<p class="address">
+			{$t.footer.regon}<br />
+			{$t.footer.addressLine1}<br />
+			{$t.footer.addressLine2}
+		</p>
 
-		<span class="flex-auto max-sm:hidden"></span>
-
-		<div class="flex flex-wrap gap-2">
-			{#each SOCIAL_MEDIA_LINKS as { href, src, alt }, i (i)}
-				<a {href} class="cursor-pointer" target="_blank" rel="external">
-					<img class="aspect-square w-6 brightness-0 invert" {src} {alt} />
-				</a>
+		<ul class="social">
+			{#each SOCIAL_MEDIA_LINKS as { href, src, alt } (href)}
+				<li>
+					<a {href} target="_blank" rel="external noopener noreferrer">
+						<img {src} {alt} width="25" height="25" loading="lazy" />
+					</a>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	</div>
-</div>
+</footer>
+
+<style>
+	.footer {
+		position: relative;
+		display: grid;
+		grid-template-columns: 145px 1fr 1fr auto;
+		gap: 30px;
+		align-items: center;
+		padding: 26px max(24px, calc((100vw - 1280px) / 2));
+		/* Keeps the social links clear of the reCAPTCHA badge fixed to the bottom-right corner. */
+		padding-right: max(96px, calc((100vw - 1280px) / 2));
+		background: var(--color-mmbs-blue);
+		color: white;
+		font-size: 12px;
+	}
+
+	.logo {
+		width: 120px;
+		height: auto;
+		filter: brightness(0) invert(1);
+	}
+
+	p {
+		line-height: 1.4;
+	}
+
+	.social {
+		display: flex;
+		gap: 10px;
+	}
+
+	.social a {
+		display: block;
+	}
+
+	.social img {
+		display: block;
+		width: 25px;
+		height: 25px;
+		filter: brightness(0) invert(1);
+	}
+
+	.footer :focus-visible {
+		outline-color: white;
+	}
+
+	@media (max-width: 900px) {
+		.footer {
+			grid-template-columns: 120px 1fr auto;
+			row-gap: 10px;
+			padding-right: 24px;
+		}
+
+		.logo {
+			grid-row: span 2;
+		}
+
+		.company,
+		.address {
+			grid-column: 2;
+		}
+
+		.social {
+			grid-row: 1 / span 2;
+			grid-column: 3;
+			align-self: start;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.footer {
+			grid-template-columns: 100px 1fr;
+		}
+
+		.logo {
+			width: 100px;
+		}
+
+		.social {
+			grid-row: auto;
+			grid-column: 1 / -1;
+			margin-top: 20px;
+		}
+	}
+</style>

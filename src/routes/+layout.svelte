@@ -2,29 +2,23 @@
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Locale, currentLocale } from '$i18n';
-	import { Footer, Header } from '$lib';
+	import { BackgroundDoodles, Footer, Header } from '$lib';
 	import {
 		readValueFromLocalStorage,
 		LocalStorageKey,
 		setValueInLocalStorage
 	} from '$shared/browser/local-storage';
-	import { onDestroy, onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import '../app.css';
-	import type { Unsubscriber } from 'svelte/store';
 	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
 	import { injectAnalytics } from '@vercel/analytics/sveltekit';
 
-	// Vercel Speed Insights
 	injectSpeedInsights();
-
-	// Vercel Analytics
 	injectAnalytics();
 
 	let { children } = $props();
 
 	const isFullscreenGame = $derived(page.route.id === '/cgol' && page.data.unlocked === true);
-
-	const unsubs: Unsubscriber[] = [];
 
 	// SvelteKit records the scroll position right after jumping to a hash and restores it a
 	// moment later, so the site-wide smooth scroll would be rolled back to where it started.
@@ -41,49 +35,63 @@
 	});
 
 	function loadLocale() {
-		const prevCurrentLocale = $currentLocale;
 		const storedLocale = readValueFromLocalStorage(LocalStorageKey.LOCALE) as Locale | null;
 		const userLanguage = Object.values(Locale).find((locale) => {
 			return locale.split('-')[0] === navigator.language.split('-')[0];
 		});
 
-		currentLocale.set(storedLocale ?? userLanguage ?? prevCurrentLocale);
+		const locale = storedLocale ?? userLanguage ?? $currentLocale;
 
-		unsubs.push(
-			currentLocale.subscribe((value) => {
-				setValueInLocalStorage(LocalStorageKey.LOCALE, value);
-			})
-		);
+		if (locale !== $currentLocale) {
+			currentLocale.set(locale);
+			// The browser jumped to the hash target in the prerendered English layout.
+			tick().then(scrollToHashTarget);
+		}
+
+		return currentLocale.subscribe((value) => {
+			setValueInLocalStorage(LocalStorageKey.LOCALE, value);
+		});
 	}
 
-	onMount(async () => {
-		loadLocale();
-	});
+	function scrollToHashTarget() {
+		if (location.hash) {
+			document
+				.getElementById(decodeURIComponent(location.hash.slice(1)))
+				?.scrollIntoView({ behavior: 'instant' });
+		}
+	}
 
-	onDestroy(() => {
-		unsubs.forEach((unsub) => unsub());
+	onMount(loadLocale);
+
+	$effect(() => {
+		document.documentElement.lang = $currentLocale;
 	});
 </script>
 
 {#if isFullscreenGame}
 	{@render children()}
 {:else}
-	<Header />
-
-	<div class="content flex flex-col items-center p-6 pt-24 pb-0">
-		<div class="w-full max-w-7xl">
+	<div class="app">
+		<BackgroundDoodles />
+		<Header />
+		<main id="main-content">
 			{@render children()}
-		</div>
+		</main>
+		<Footer />
 	</div>
-
-	<Footer />
 {/if}
 
-<style lang="scss">
-	/* TODO: Remember to change this value when footer height changes */
-	.content {
-		$minimalFooterSize: calc(var(--spacing) * 36 + var(--carousel-image-size));
+<style>
+	.app {
+		display: flex;
+		min-height: 100dvh;
+		flex-direction: column;
+		overflow-x: clip;
+	}
 
-		min-height: calc(100dvh - #{$minimalFooterSize});
+	/* No z-index: a stacking context here would keep the easter egg's fixed fade-out under the header. */
+	main {
+		position: relative;
+		flex-grow: 1;
 	}
 </style>

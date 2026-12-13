@@ -1,16 +1,40 @@
 <script lang="ts">
-	import { currentLocale, Locale, LOCALES_MAP } from '$i18n';
+	import { currentLocale, Locale, LOCALES_MAP, t } from '$i18n';
+	import { ChevronDown, Languages } from '@lucide/svelte';
+
+	const LIST_ID = 'locale-list';
 
 	let isOpen = $state(false);
 	let container: HTMLDivElement;
+	let trigger: HTMLButtonElement;
+
+	function close() {
+		isOpen = false;
+		trigger.focus();
+	}
 
 	function choose(locale: Locale) {
 		currentLocale.set(locale);
-		isOpen = false;
+		close();
+	}
+
+	function onKeydown(event: KeyboardEvent) {
+		if (event.key !== 'Escape' || !isOpen) {
+			return;
+		}
+
+		event.stopPropagation();
+		close();
 	}
 
 	function onWindowClick(event: MouseEvent) {
-		if (container && !container.contains(event.target as Node)) {
+		if (!container.contains(event.target as Node)) {
+			isOpen = false;
+		}
+	}
+
+	function onFocusOut(event: FocusEvent) {
+		if (event.relatedTarget instanceof Node && !container.contains(event.relatedTarget)) {
 			isOpen = false;
 		}
 	}
@@ -18,48 +42,118 @@
 
 <svelte:window onclick={onWindowClick} />
 
-<div class="relative" bind:this={container}>
+<div class="locale-switcher" bind:this={container} onfocusout={onFocusOut}>
 	<button
+		bind:this={trigger}
 		type="button"
-		class="flex w-full items-center gap-2 rounded-md border-2 border-blue-800 px-3 py-1 text-blue-800"
-		aria-haspopup="listbox"
+		class="language"
+		aria-controls={LIST_ID}
 		aria-expanded={isOpen}
 		onclick={() => (isOpen = !isOpen)}
+		onkeydown={onKeydown}
 	>
-		<img
-			class="h-4 w-6 rounded-xs object-cover ring-1 ring-gray-300"
-			src={LOCALES_MAP[$currentLocale].flag}
-			alt=""
-		/>
-		<span class="flex-auto text-left">{LOCALES_MAP[$currentLocale].label}</span>
-		<i class="fa-solid fa-chevron-down text-xs" class:rotate-180={isOpen}></i>
+		<Languages />
+		<span class="sr-only">{$t.header.changeLanguage}</span>
+		<span>{LOCALES_MAP[$currentLocale].label}</span>
+		<ChevronDown />
 	</button>
 
 	{#if isOpen}
-		<ul
-			class="bg-light absolute right-0 z-1002 mt-1 w-full min-w-max overflow-hidden rounded-md border-2 border-blue-800"
-			role="listbox"
-		>
+		<ul id={LIST_ID} class="locale-list">
 			{#each Object.values(Locale) as locale (locale)}
 				<li>
 					<button
 						type="button"
-						role="option"
-						aria-selected={$currentLocale === locale}
-						class="flex w-full items-center gap-2 px-3 py-1 text-left text-blue-800 hover:bg-blue-800 hover:text-white"
-						class:bg-blue-800={$currentLocale === locale}
-						class:text-white={$currentLocale === locale}
+						class="locale-option"
+						lang={locale}
+						aria-current={$currentLocale === locale ? 'true' : undefined}
 						onclick={() => choose(locale)}
+						onkeydown={onKeydown}
 					>
-						<img
-							class="h-4 w-6 rounded-xs object-cover ring-1 ring-gray-300"
-							src={LOCALES_MAP[locale].flag}
-							alt=""
-						/>
-						<span>{LOCALES_MAP[locale].label}</span>
+						<img src={LOCALES_MAP[locale].flag} alt="" width="24" height="16" />
+						{LOCALES_MAP[locale].label}
 					</button>
 				</li>
 			{/each}
 		</ul>
 	{/if}
 </div>
+
+<style>
+	.locale-switcher {
+		position: relative;
+	}
+
+	.language {
+		display: flex;
+		min-width: 130px;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 8px 12px;
+		border: 2px solid var(--color-mmbs-blue);
+		border-radius: 6px;
+		color: var(--color-mmbs-blue);
+	}
+
+	.language :global(svg) {
+		width: 18px;
+		height: 18px;
+		flex-shrink: 0;
+	}
+
+	.language :global(svg:last-child) {
+		width: 16px;
+		margin-left: auto;
+		transition: rotate 0.2s ease;
+	}
+
+	.language[aria-expanded='true'] :global(svg:last-child) {
+		rotate: 180deg;
+	}
+
+	.locale-list {
+		position: absolute;
+		z-index: 1;
+		top: calc(100% + 6px);
+		right: 0;
+		min-width: 100%;
+		overflow: hidden;
+		border: 2px solid var(--color-mmbs-blue);
+		border-radius: 6px;
+		background: var(--color-paper);
+		box-shadow: 4px 4px 0 var(--color-mmbs-red);
+	}
+
+	.locale-option {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		gap: 10px;
+		padding: 9px 12px;
+		color: var(--color-mmbs-blue);
+		white-space: nowrap;
+		outline-offset: -4px;
+	}
+
+	.locale-option:hover,
+	.locale-option[aria-current='true'] {
+		background: var(--color-mmbs-blue);
+		color: white;
+	}
+
+	.locale-option img {
+		width: 24px;
+		height: 16px;
+		border-radius: 2px;
+		object-fit: cover;
+		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+	}
+
+	@media (max-width: 900px) {
+		.language,
+		.locale-option {
+			font-size: 20px;
+		}
+	}
+</style>
