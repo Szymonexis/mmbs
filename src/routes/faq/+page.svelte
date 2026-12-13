@@ -4,6 +4,4 @@
 
 <PageMeta page="faq" />
 
-<div class="my-6">
-	<FAQ />
-</div>
+<FAQ />
