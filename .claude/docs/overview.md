@@ -95,9 +95,11 @@ with the code.
   `+server.ts` endpoints with `prerender = true`, so both regenerate on every build -
   there is no static sitemap and no external OG-image service. OG images are rendered
   with satori + `@resvg/resvg-js` (devDependencies) from the vendored brand fonts and
-  logo PNG in `src/lib/server/og/assets/` (Unbounded 400, Rethink Sans 600). The layout
+  logo PNG in `src/lib/server/og/assets/` (Unbounded 400, Rethink Sans 600; their `kern`
+  lookups are emptied, because satori measures words unkerned but draws them kerned). The layout
   (`og-image-element.ts`: dotted paper, blue card with a red offset shadow, kicker, title
-  and a red scribbled emphasis) takes its text from `meta.<page>.og` in the **English**
+  and a red emphasis with the arc underline, as specified in `design-system/open-graph.md`)
+  takes its text from `meta.<page>.og` in the **English**
   dictionary (URLs carry no locale, so crawlers get the default locale). Every page renders
   `<PageMeta page="…" />` instead of a hand-written `<svelte:head>`; it emits the
   title/description, canonical link and OG/Twitter tags (site_name, locale +

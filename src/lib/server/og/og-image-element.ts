@@ -5,19 +5,15 @@ const BLUE = '#1123af';
 const RED = '#c7263b';
 const PAPER = '#fcfdf7';
 
-const LOGO_WIDTH = 150;
+const LOGO_WIDTH = 164;
 const LOGO_HEIGHT = Math.round((LOGO_WIDTH * 373) / 720);
 
-const SCRIBBLE_UNDERLINE = `data:image/svg+xml,${encodeURIComponent(
-	`<svg width="420" height="13" viewBox="0 0 420 13" xmlns="http://www.w3.org/2000/svg"><path d="M3 7.5C48 3.7 83 8.8 128 6.4C176 3.9 212 8.5 260 5.8C307 3.2 352 7.8 417 4.7" fill="none" stroke="${RED}" stroke-width="3.1" stroke-linecap="round"/><path d="M18 10.5C86 8.3 142 11.2 204 8.7C268 6.2 324 10.1 393 7.5" fill="none" stroke="${RED}" stroke-width="1.35" stroke-linecap="round" opacity=".65"/></svg>`
+const ARC_UNDERLINE = `data:image/svg+xml,${encodeURIComponent(
+	`<svg viewBox="0 0 100 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 10A50 10 0 0 1 100 10A50 4 0 0 0 0 10Z" fill="${RED}"/></svg>`
 )}`;
 
 const DOT_PATTERN = `data:image/svg+xml,${encodeURIComponent(
-	`<svg width="${OG_IMAGE_WIDTH}" height="${OG_IMAGE_HEIGHT}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="${BLUE}" fill-opacity=".16"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg>`
-)}`;
-
-const LOOP_DOODLE = `data:image/svg+xml,${encodeURIComponent(
-	`<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M16 48c-9-19 3-38 21-37 22 1 35 25 23 43-9 14-31 17-43 4-9-10-5-27 8-32 14-6 28 6 24 20" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round"/></svg>`
+	`<svg width="${OG_IMAGE_WIDTH}" height="${OG_IMAGE_HEIGHT}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="2.4" fill="${BLUE}" fill-opacity=".2"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg>`
 )}`;
 
 export type OgImageCopy = {
@@ -38,7 +34,7 @@ export function ogImageElement(
 				display: 'flex',
 				width: '100%',
 				height: '100%',
-				padding: '44px 70px 64px 52px',
+				padding: '36px',
 				backgroundColor: PAPER,
 				fontFamily: 'Rethink Sans'
 			},
@@ -60,11 +56,11 @@ export function ogImageElement(
 							flexDirection: 'column',
 							justifyContent: 'space-between',
 							flexGrow: 1,
-							padding: '40px 56px 52px',
-							border: `3px solid ${BLUE}`,
-							borderRadius: '14px',
+							padding: '58px 50px',
+							border: `6px solid ${BLUE}`,
+							borderRadius: '16px',
 							backgroundColor: PAPER,
-							boxShadow: `14px 16px 0 ${RED}`
+							boxShadow: `16px 18px 0 ${RED}`
 						},
 						children: [
 							{
@@ -99,11 +95,12 @@ export function ogImageElement(
 											type: 'div',
 											props: {
 												style: {
-													marginBottom: '22px',
+													marginBottom: '34px',
 													color: RED,
-													fontSize: '22px',
+													fontSize: '24px',
 													fontWeight: 600,
-													letterSpacing: '3px',
+													letterSpacing: '2.8px',
+													lineHeight: 1.5,
 													textTransform: 'uppercase'
 												},
 												children: kicker
@@ -115,8 +112,9 @@ export function ogImageElement(
 												style: {
 													color: BLUE,
 													fontFamily: 'Unbounded',
-													fontSize: '54px',
-													lineHeight: 1.2
+													fontSize: '70px',
+													lineHeight: 1.18,
+													textWrap: 'balance'
 												},
 												children: title
 											}
@@ -124,31 +122,30 @@ export function ogImageElement(
 										{
 											type: 'div',
 											props: {
-												style: { display: 'flex', marginTop: '4px' },
+												style: { display: 'flex' },
 												children: {
 													type: 'div',
 													props: {
 														style: {
 															position: 'relative',
 															display: 'flex',
-															paddingBottom: '16px',
 															color: RED,
-															fontSize: '58px',
+															fontSize: '70px',
 															fontWeight: 600,
-															lineHeight: 1.15
+															lineHeight: 1.18
 														},
 														children: [
 															{ type: 'div', props: { children: emphasis } },
 															{
 																type: 'img',
 																props: {
-																	src: SCRIBBLE_UNDERLINE,
+																	src: ARC_UNDERLINE,
 																	style: {
 																		position: 'absolute',
 																		left: 0,
-																		bottom: 0,
+																		bottom: '-20px',
 																		width: '100%',
-																		height: '16px'
+																		height: '20px'
 																	}
 																}
 															}
@@ -161,15 +158,6 @@ export function ogImageElement(
 								}
 							}
 						]
-					}
-				},
-				{
-					type: 'img',
-					props: {
-						src: LOOP_DOODLE,
-						width: 92,
-						height: 92,
-						style: { position: 'absolute', top: '20px', right: '26px' }
 					}
 				}
 			]
