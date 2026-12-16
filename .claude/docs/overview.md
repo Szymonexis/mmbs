@@ -135,7 +135,9 @@ with the code.
   - **Home page section** ("Our Projects", right under the hero): `getHomePortfolioItems()`
     returns at most `HOME_PORTFOLIO_LIMIT` items sorted by `priority` (higher first), then
     most recent first. `priority` affects only this section - the portfolio page ignores it.
-    The first item is the large featured tile.
+    The first item is the large featured tile. The hero proof stats count from the same
+    list: delivered products are all items, "partner from idea to launch" is the items
+    labelled `Label.PARTNER` (`getPartnerPortfolioItems()`).
   - **Deep links**: every item on the portfolio page has `id={key}`, and the home tiles
     link to `/portfolio#<key>`. An effect on the URL hash switches to the linked item's
     page, opens its description and scrolls to it (also for hash changes on the page).

@@ -49,7 +49,7 @@ const portfolioListBase: PortfolioItem[] = [
 	{
 		url: 'https://oddambutelki.pl/',
 		key: 'oddamButelki',
-		labels: [Label.CLIENT],
+		labels: [Label.CLIENT, Label.PARTNER],
 		endDate: 'now',
 		startDate: new Date(2026, 9, 11),
 		priority: 0,
@@ -158,6 +158,10 @@ export function getHomePortfolioItems(): PortfolioItem[] {
 	return [...portfolioListBase]
 		.sort((a, b) => b.priority - a.priority || byMostRecent(a, b))
 		.slice(0, HOME_PORTFOLIO_LIMIT);
+}
+
+export function getPartnerPortfolioItems(): PortfolioItem[] {
+	return portfolioListBase.filter((item) => item.labels.includes(Label.PARTNER));
 }
 
 export function getScrapedOgImageUrls(): string[] {

@@ -8,7 +8,11 @@
 	import { RotatingIndex } from '$shared/rotating-index.svelte';
 	import HeroMotion from './HeroMotion.svelte';
 	import { HERO_WORD_INTERVAL_MS, HERO_WORD_LONG_LENGTH, MEMBERS } from './model';
-	import { getCompletePortfolioItems, getHomePortfolioItems } from './portfolio/model';
+	import {
+		getCompletePortfolioItems,
+		getHomePortfolioItems,
+		getPartnerPortfolioItems
+	} from './portfolio/model';
 	import ProjectImage from './portfolio/ProjectImage.svelte';
 	import { EasterEgg } from './cgol/trigger/easter-egg.svelte';
 	import GameEntrance from './cgol/trigger/GameEntrance.svelte';
@@ -16,6 +20,7 @@
 
 	const homeProjects = getHomePortfolioItems();
 	const productCount = getCompletePortfolioItems().length;
+	const partnerCount = getPartnerPortfolioItems().length;
 	const easterEgg = new EasterEgg();
 
 	const heroWordIndex = new RotatingIndex(
@@ -27,7 +32,7 @@
 	const heroProof = $derived([
 		{ count: productCount, label: $t.home.hero.proof.products({ count: productCount }) },
 		{ count: MEMBERS.length, label: $t.home.hero.proof.specialists },
-		{ count: 1, label: $t.home.hero.proof.partner }
+		{ count: partnerCount, label: $t.home.hero.proof.partner({ count: partnerCount }) }
 	]);
 
 	onDestroy(() => easterEgg.dispose());

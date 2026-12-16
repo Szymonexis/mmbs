@@ -160,7 +160,13 @@ export const plPL = {
 						'zrealizowanych\nproduktów'
 					),
 				specialists: 'specjalistów\nw jednym zespole',
-				partner: 'partner od pomysłu\ndo wdrożenia'
+				partner: ({ count }) =>
+					plural(
+						count,
+						'partner od pomysłu\ndo wdrożenia',
+						'partnerzy od pomysłu\ndo wdrożenia',
+						'partnerów od pomysłu\ndo wdrożenia'
+					)
 			},
 			motion: {
 				codeTag: 'idea',

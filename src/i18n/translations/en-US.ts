@@ -135,7 +135,8 @@ export const enUS = {
 				products: ({ count }: { count: number }): string =>
 					count === 1 ? 'delivered\nproduct' : 'delivered\nproducts',
 				specialists: 'specialists\nin one team',
-				partner: 'partner from idea\nto launch'
+				partner: ({ count }: { count: number }): string =>
+					count === 1 ? 'partner from idea\nto launch' : 'partners from idea\nto launch'
 			},
 			motion: {
 				codeTag: 'idea',
